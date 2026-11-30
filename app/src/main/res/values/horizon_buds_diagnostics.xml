@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="horizon_route_title">PC stream audio route</string>
+    <string name="horizon_route_actual">Current routed output</string>
+    <string name="horizon_route_inactive">No active PC stream audio track.</string>
+    <string name="horizon_route_format">PCM format</string>
+    <string name="horizon_route_channels">%1$d channels</string>
+    <string name="horizon_route_buffer">Track buffer capacity</string>
+    <string name="horizon_route_audio_backlog">AudioTrack playback backlog (estimate)</string>
+    <string name="horizon_route_ms">%1$.1f ms</string>
+    <string name="horizon_route_underruns">Track underruns</string>
+    <string name="horizon_route_queue_peak">Highest decoder queue</string>
+    <string name="horizon_route_dropped">Audio blocks skipped</string>
+    <string name="horizon_route_partial">Partial track writes</string>
+    <string name="horizon_route_errors">Track write errors</string>
+    <string name="horizon_route_mode">Track performance mode</string>
+    <string name="horizon_route_low_latency">Low latency</string>
+    <string name="horizon_route_power_saving">Power saving</string>
+    <string name="horizon_route_standard">Standard</string>
+    <string name="horizon_route_note">This PC stream snapshot reports Android playback readings. End-to-end audio delay and the Bluetooth codec require separate measurements.</string>
+    <string name="horizon_route_default">Use system default</string>
+    <string name="horizon_route_preferred">Requested stream output</string>
+    <string name="horizon_route_preferred_note">Choose an output for this stream. Reopen this panel to check where Android is playing the audio.</string>
+    <string name="horizon_route_preferred_accepted">Audio preference requested. Reopen the panel to check the active route.</string>
+    <string name="horizon_route_preferred_failed">Could not change this stream’s audio output. The current output or stream may have changed.</string>
+    <string name="horizon_buds_title">Bluetooth audio details</string>
+    <string name="horizon_buds_note">Android reports the available outputs and the current PC stream route separately. Rates and channels describe output capabilities.</string>
+    <string name="horizon_buds_transport">Reported transport</string>
+    <string name="horizon_buds_name_match">Android reports a FreeBuds 7i name. Firmware and device controls are unavailable here.</string>
+    <string name="horizon_buds_rates">Reported sample rates (Hz)</string>
+    <string name="horizon_buds_channels">Reported channel counts</string>
+    <string name="horizon_buds_open_libre">Open LibreBuds companion</string>
+    <string name="horizon_buds_libre_missing">LibreBuds companion not available. Its FreeBuds 7i basic support is listed as expected, not hardware tested.</string>
+    <string name="horizon_buds_pairing">FreeBuds 7i pairing</string>
+    <string name="horizon_buds_paired_name">Paired device name found</string>
+    <string name="horizon_buds_unpaired_name">No matching paired name</string>
+    <string name="horizon_buds_bluetooth_off">Bluetooth is off</string>
+    <string name="horizon_buds_permission_needed">Nearby devices permission needed</string>
+    <string name="horizon_buds_permission_settings">Open Pocket Nexus permissions</string>
+    <string name="horizon_buds_current_stream">Current PC stream output</string>
+</resources>

@@ -84,16 +84,35 @@ public final class PocketTheme {
 
     /** Which theme the current settings match, or -1 when they've been mixed by hand. */
     public static int themeIndex(Context context) {
-        int accent = PocketPrefs.accentColor(context);
-        String backdrop = PocketPrefs.backdrop(context);
-        boolean frost = PocketPrefs.frost(context);
+        return matchingPreset(PocketPrefs.lookAccent(context), PocketPrefs.backdrop(context),
+                PocketPrefs.frost(context),
+                PocketPrefs.prefs(context).getString(PocketPrefs.KEY_SOUND_STYLE, PocketPrefs.DEFAULT_SOUND_STYLE),
+                Layouts.home(context).id, PocketPrefs.focusStyle(context));
+    }
+
+    /**
+     * The preset a look matches (Theme Studio): colour, backdrop and glass, and the sound, layout
+     * and focus where the preset sets them; the most specific match wins. -1: a custom mix.
+     */
+    public static int matchingPreset(int accent, String backdrop, boolean frost, String sound,
+                                     String layout, String focus) {
+        int match = -1;
+        int best = -1;
         for (int i = 0; i < THEMES.length; i++) {
             Preset t = THEMES[i];
-            if (t.accent == accent && t.backdrop.equals(backdrop) && t.frost == frost) {
-                return i;
+            if (t.accent != accent || !t.backdrop.equals(backdrop) || t.frost != frost
+                    || (sound != null && !t.sounds.equals(sound))
+                    || (t.layout != null && !t.layout.equals(layout))
+                    || (t.focus != null && !t.focus.equals(focus))) {
+                continue;
+            }
+            int specificity = (t.layout != null ? 1 : 0) + (t.focus != null ? 1 : 0);
+            if (specificity > best) {
+                best = specificity;
+                match = i;
             }
         }
-        return -1;
+        return match;
     }
 
     public static void applyTheme(Context context, int index) {

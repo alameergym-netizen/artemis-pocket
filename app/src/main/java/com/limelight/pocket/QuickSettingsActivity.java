@@ -399,6 +399,21 @@ public class QuickSettingsActivity extends ConsoleActivity {
         // First: is the way to the PC good enough, and what bit rate can it carry?
         addAction(getString(R.string.pocket_cc_title), getString(R.string.pocket_cc_sub), null, this::connectionCheck);
 
+        // The stream's sound: an equalizer on the PC's audio (from Pocket Nexus 2.0)
+        {
+            final String[] dspKeys = {"off", "bass_restraint", "dialogue", "soft_treble",
+                    com.limelight.binding.audio.HorizonStreamEqSettings.CUSTOM};
+            String[] dspLabels = {getString(R.string.pocket_off), getString(R.string.horizon_dsp_bass),
+                    getString(R.string.horizon_dsp_dialogue), getString(R.string.horizon_dsp_treble),
+                    getString(R.string.horizon_eq_custom)};
+            addChoice(getString(R.string.horizon_dsp_title), getString(R.string.horizon_dsp_sub), dspLabels,
+                    () -> Math.max(0, indexOf(dspKeys, prefs().getString(com.limelight.binding.audio.HorizonStreamDsp.KEY_PROFILE, "off"))),
+                    index -> prefs().edit().putString(com.limelight.binding.audio.HorizonStreamDsp.KEY_PROFILE, dspKeys[index]).apply(),
+                    getString(R.string.pocket_off));
+            addAction(getString(R.string.horizon_eq_title), getString(R.string.horizon_eq_sub), null,
+                    () -> com.limelight.pocket.device.HorizonStreamEqPanel.show(this));
+        }
+
         addHeader(R.string.pocket_header_quality);
 
         final String[] presetKeys = {PocketSetup.PRESET_BATTERY, PocketSetup.PRESET_BALANCED, PocketSetup.PRESET_QUALITY};
@@ -413,6 +428,24 @@ public class QuickSettingsActivity extends ConsoleActivity {
                     refreshRows();
                 },
                 getString(R.string.pocket_preset_custom));
+
+        // Connection profiles (from Pocket Nexus 2.0): resolution, frame rate and bit rates only
+        {
+            final com.limelight.pocket.streaming.HorizonStreamProfiles.Profile[] profiles =
+                    com.limelight.pocket.streaming.HorizonStreamProfiles.Profile.values();
+            String[] labels = new String[profiles.length];
+            for (int i = 0; i < profiles.length; i++) {
+                labels[i] = profiles[i].description();
+            }
+            addChoice(getString(R.string.horizon_stream_profiles), getString(R.string.horizon_stream_profiles_sub), labels,
+                    () -> com.limelight.pocket.streaming.HorizonStreamProfiles.current(prefs()),
+                    index -> {
+                        if (index >= 0 && index < profiles.length) {
+                            profiles[index].apply(prefs());
+                            refreshRows();
+                        }
+                    }, getString(R.string.pocket_value_custom));
+        }
 
         final String[] resValues = {"1280x720", "1920x1080", "2560x1440", "3840x2160"};
         final String[] resLabels = {"720p", "1080p", "1440p", "4K"};
@@ -1167,6 +1200,10 @@ public class QuickSettingsActivity extends ConsoleActivity {
 
     /** How it looks and sounds: theme, accent, glass, size, sounds, music. */
     private void buildLookTab() {
+        // Theme Studio (from Pocket Nexus 2.0): every look previewed, three of your own, shared as text
+        addAction(getString(R.string.horizon_studio_title), getString(R.string.horizon_studio_sub),
+                () -> getString(R.string.horizon_studio_count, com.limelight.pocket.ui.HorizonThemeStudio.count(this)),
+                () -> com.limelight.pocket.studio.ThemeStudioActivity.open(this));
         addHeader(R.string.pocket_header_app);
 
         final int[] scaleValues = {75, 80, 85, 90, 100, 110, 120};

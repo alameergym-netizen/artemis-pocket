@@ -8,6 +8,7 @@ import android.media.AudioManager;
 import android.media.AudioTrack;
 import android.media.audiofx.AudioEffect;
 import android.os.Build;
+import android.os.SystemClock;
 
 import com.limelight.LimeLog;
 import com.limelight.nvstream.av.audio.AudioRenderer;
@@ -18,14 +19,23 @@ public class AndroidAudioRenderer implements AudioRenderer {
     private final Context context;
     private final boolean enableAudioFx;
 
-    private AudioTrack track;
+    private volatile AudioTrack track;
+    private volatile AudioTrack deadTrack;
+    private volatile boolean started;
+    private int outputChannels, outputRate, outputBufferBytes;
+    private boolean outputLowLatency;
+    private long nextRecoveryMs;
+    private HorizonStreamDsp dsp;
+    private HorizonAudioStats delivery;
+    private short[] dspBuffer;
+    private int openedEffectSession = -1;
 
     public AndroidAudioRenderer(Context context, boolean enableAudioFx) {
         this.context = context;
         this.enableAudioFx = enableAudioFx;
     }
 
-    private AudioTrack createAudioTrack(int channelConfig, int sampleRate, int bufferSize, boolean lowLatency) {
+    AudioTrack createAudioTrack(int channelConfig, int sampleRate, int bufferSize, boolean lowLatency) {
         AudioAttributes.Builder attributesBuilder = new AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_GAME);
         AudioFormat format = new AudioFormat.Builder()
@@ -66,6 +76,9 @@ public class AndroidAudioRenderer implements AudioRenderer {
 
     @Override
     public int setup(MoonBridge.AudioConfiguration audioConfiguration, int sampleRate, int samplesPerFrame) {
+        dsp = null;
+        dspBuffer = null;
+        delivery = new HorizonAudioStats();
         int channelConfig;
         int bytesPerFrame;
 
@@ -161,6 +174,10 @@ public class AndroidAudioRenderer implements AudioRenderer {
             try {
                 track = createAudioTrack(channelConfig, sampleRate, bufferSize, lowLatency);
                 track.play();
+                outputChannels = channelConfig;
+                outputRate = sampleRate;
+                outputBufferBytes = bufferSize;
+                outputLowLatency = lowLatency;
 
                 // Successfully created working AudioTrack. We're done here.
                 LimeLog.info("Audio track configuration: "+bufferSize+" "+lowLatency);
@@ -182,52 +199,144 @@ public class AndroidAudioRenderer implements AudioRenderer {
             return -2;
         }
 
+        // Software EQ is opt-in, stereo only and mutually exclusive with external DSP.
+        if (!enableAudioFx && samplesPerFrame > 0 && samplesPerFrame <= 8192) {
+            dsp = HorizonStreamEqSettings.create(com.limelight.pocket.PocketPrefs.prefs(context),
+                    sampleRate, audioConfiguration.channelCount);
+            if (dsp != null) { dspBuffer = new short[samplesPerFrame * 2]; }
+        }
         return 0;
     }
 
     @Override
     public void playDecodedAudio(short[] audioData) {
-        // Only queue up to 40 ms of pending audio data in addition to what AudioTrack is buffering for us.
-        if (MoonBridge.getPendingAudioDuration() < 40) {
-            // This will block until the write is completed. That can cause a backlog
-            // of pending audio data, so we do the above check to be able to bound
-            // latency at 40 ms in that situation.
-            track.write(audioData, 0, audioData.length);
+        if (audioData == null || audioData.length == 0 || !started) return;
+        playDecodedAudio(audioData, MoonBridge.getPendingAudioDuration());
+    }
+
+    void playDecodedAudio(short[] audioData, int pendingMs) {
+        AudioTrack output = track;
+        HorizonAudioStats stats = delivery;
+        if (output == null || stats == null || !started) return;
+        if (deadTrack == output) {
+            if (SystemClock.elapsedRealtime() >= nextRecoveryMs) recoverOutput(output);
+            return;
         }
-        else {
-            LimeLog.info("Too much pending audio data: " + MoonBridge.getPendingAudioDuration() +" ms");
+
+        HorizonStreamDsp eq = dsp;
+        if (!stats.allowWrite(pendingMs)) {
+            if (eq != null) eq.reset();
+            return;
+        }
+
+        short[] pcm = audioData;
+        short[] scratch = dspBuffer;
+        if (eq != null && scratch != null) {
+            if (eq.process(audioData, scratch)) pcm = scratch;
+            else eq.reset();
+        }
+        // Preserve blocking writes. A short or failed write is a discontinuity for the EQ.
+        int written = output.write(pcm, 0, audioData.length);
+        if (!stats.completeWrite(audioData.length, written)) {
+            if (eq != null) eq.reset();
+            if (written == AudioTrack.ERROR_DEAD_OBJECT) recoverOutput(output);
+        }
+    }
+
+    // A dead AudioTrack never becomes writable again. Drop that block and resume with fresh PCM.
+    private synchronized void recoverOutput(AudioTrack lost) {
+        if (!started || track != lost || !HorizonAudioRoute.owns(lost)) return;
+        deadTrack = lost;
+        long now = SystemClock.elapsedRealtime();
+        if (now < nextRecoveryMs) return;
+        nextRecoveryMs = now + 1000;
+
+        AudioTrack replacement = null;
+        boolean installed = false;
+        try {
+            replacement = createAudioTrack(outputChannels, outputRate, outputBufferBytes, outputLowLatency);
+            replacement.play();
+            installed = HorizonAudioRoute.replace(lost, replacement, delivery);
+            if (!installed) return;
+        } catch (RuntimeException unavailable) {
+            return;
+        } finally {
+            if (replacement != null && !installed) replacement.release();
+        }
+
+        closeEffectSession();
+        track = replacement;
+        deadTrack = null;
+        lost.release();
+        openEffectSession();
+    }
+
+    @Override
+    public synchronized void start() {
+        started = true;
+        HorizonAudioRoute.register(track, delivery);
+        openEffectSession();
+    }
+
+    private void openEffectSession() {
+        if (enableAudioFx && track != null && openedEffectSession < 0) {
+            int session = track.getAudioSessionId();
+            if (session <= 0) { return; }
+            try {
+                Intent i = new Intent(AudioEffect.ACTION_OPEN_AUDIO_EFFECT_CONTROL_SESSION);
+                i.putExtra(AudioEffect.EXTRA_AUDIO_SESSION, session);
+                i.putExtra(AudioEffect.EXTRA_PACKAGE_NAME, context.getPackageName());
+                i.putExtra(AudioEffect.EXTRA_CONTENT_TYPE, AudioEffect.CONTENT_TYPE_GAME);
+                context.sendBroadcast(i);
+                openedEffectSession = session;
+            } catch (RuntimeException e) {
+                LimeLog.info("Audio effect session could not be opened");
+            }
         }
     }
 
     @Override
-    public void start() {
-        if (enableAudioFx) {
-            // Open an audio effect control session to allow equalizers to apply audio effects
-            Intent i = new Intent(AudioEffect.ACTION_OPEN_AUDIO_EFFECT_CONTROL_SESSION);
-            i.putExtra(AudioEffect.EXTRA_AUDIO_SESSION, track.getAudioSessionId());
-            i.putExtra(AudioEffect.EXTRA_PACKAGE_NAME, context.getPackageName());
-            i.putExtra(AudioEffect.EXTRA_CONTENT_TYPE, AudioEffect.CONTENT_TYPE_GAME);
-            context.sendBroadcast(i);
-        }
+    public synchronized void stop() {
+        started = false;
+        HorizonAudioRoute.clear(track);
+        closeEffectSession();
     }
 
-    @Override
-    public void stop() {
-        if (enableAudioFx) {
-            // Close our audio effect control session when we're stopping
+    private void closeEffectSession() {
+        int session = openedEffectSession;
+        openedEffectSession = -1;
+        if (session <= 0) { return; }
+        try {
             Intent i = new Intent(AudioEffect.ACTION_CLOSE_AUDIO_EFFECT_CONTROL_SESSION);
-            i.putExtra(AudioEffect.EXTRA_AUDIO_SESSION, track.getAudioSessionId());
+            i.putExtra(AudioEffect.EXTRA_AUDIO_SESSION, session);
             i.putExtra(AudioEffect.EXTRA_PACKAGE_NAME, context.getPackageName());
             context.sendBroadcast(i);
+        } catch (RuntimeException e) {
+            LimeLog.info("Audio effect session could not be closed");
         }
     }
 
     @Override
-    public void cleanup() {
-        // Immediately drop all pending data
-        track.pause();
-        track.flush();
-
-        track.release();
+    public synchronized void cleanup() {
+        started = false;
+        deadTrack = null;
+        nextRecoveryMs = 0;
+        closeEffectSession();
+        // Immediately drop pending data, even if setup did not finish.
+        AudioTrack closing = track;
+        HorizonAudioRoute.clear(closing);
+        track = null;
+        delivery = null;
+        dsp = null;
+        dspBuffer = null;
+        if (closing != null) {
+            try {
+                closing.pause();
+                closing.flush();
+            } catch (RuntimeException ignored) {
+            } finally {
+                closing.release();
+            }
+        }
     }
 }

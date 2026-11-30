@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="horizon_pc_diagnostics">PC Connect diagnostics</string>
+    <string name="horizon_pc_checking">Checking PC helper…</string>
+    <string name="horizon_pc_helper">Helper connection</string>
+    <string name="horizon_pc_reachable">Reachable</string>
+    <string name="horizon_pc_unreachable">No compatible response</string>
+    <string name="horizon_pc_pairing">Pairing</string>
+    <string name="horizon_pc_linked">Linked</string>
+    <string name="horizon_pc_unlinked">Not linked</string>
+    <string name="horizon_pc_ping">Helper round trip</string>
+    <string name="horizon_pc_ms">%1$d ms</string>
+    <string name="horizon_pc_version">Helper protocol version</string>
+    <string name="horizon_pc_unavailable">Unavailable</string>
+    <string name="horizon_pc_retest">Run again</string>
+    <string name="horizon_pc_legacy">Legacy helper protocol is not encrypted. Use USB or a trusted encrypted network. Helper round trip is not streaming latency.</string>
+    <string name="horizon_pc_game_identity_unknown">The host did not identify the running game. End it from the host or reconnect from the original device.</string>
+</resources>

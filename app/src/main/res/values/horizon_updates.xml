@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="horizon_obtainium_import">Import Obtainium export</string>
+    <string name="horizon_obtainium_import_sub">Replace the local source catalog from a JSON export. No apps are installed.</string>
+    <string name="horizon_obtainium_catalog">Update source catalog</string>
+    <string name="horizon_obtainium_catalog_sub">Browse imported versions and release channels.</string>
+    <string name="horizon_obtainium_snapshot">Open a source to check the version Android reports for this device. The imported release information is a snapshot.</string>
+    <string name="horizon_obtainium_empty">No catalog imported yet.</string>
+    <string name="horizon_obtainium_count">%1$d sources</string>
+    <string name="horizon_obtainium_imported">Imported %1$d sources</string>
+    <string name="horizon_obtainium_failed">Could not import a supported Obtainium export</string>
+    <string name="horizon_obtainium_id">Source app ID</string>
+    <string name="horizon_obtainium_host">Source host</string>
+    <string name="horizon_obtainium_current">Installed on this device</string>
+    <string name="horizon_obtainium_unknown">Unknown</string>
+    <string name="horizon_obtainium_unavailable">Unavailable to Pocket Nexus</string>
+    <string name="horizon_obtainium_local_version">%1$s (build %2$d)</string>
+    <string name="horizon_obtainium_imported_installed">Installed in export</string>
+    <string name="horizon_obtainium_imported_latest">Latest in export</string>
+    <string name="horizon_obtainium_track_only">Track only</string>
+    <string name="horizon_obtainium_prerelease">Pre-release channel</string>
+    <string name="horizon_obtainium_disabled">Source disabled</string>
+    <string name="horizon_obtainium_android_details">Open Android app details</string>
+    <string name="horizon_obtainium_check_release">Check public stable GitHub release</string>
+    <string name="horizon_obtainium_github_release">Public GitHub stable release</string>
+    <string name="horizon_obtainium_checking_release">Checking GitHub…</string>
+    <string name="horizon_obtainium_release_missing">No public stable release found</string>
+    <string name="horizon_obtainium_release_failed">Could not check GitHub</string>
+    <string name="horizon_obtainium_github_reimport">Re-import older catalog exports to enable release checks for supported GitHub repository sources.</string>
+</resources>

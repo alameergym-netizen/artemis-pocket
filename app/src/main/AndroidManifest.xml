@@ -269,6 +269,12 @@
             android:screenOrientation="sensorLandscape"
             android:enableOnBackInvokedCallback="false"
             android:configChanges="mcc|mnc|touchscreen|keyboard|keyboardHidden|navigation|screenLayout|fontScale|uiMode|orientation|screenSize|smallestScreenSize|layoutDirection" />
+        <!-- Theme Studio: preview, apply and share looks -->
+        <activity
+            android:name=".pocket.studio.ThemeStudioActivity"
+            android:screenOrientation="sensorLandscape"
+            android:enableOnBackInvokedCallback="false"
+            android:configChanges="mcc|mnc|touchscreen|keyboard|keyboardHidden|navigation|screenLayout|fontScale|uiMode|orientation|screenSize|smallestScreenSize|layoutDirection" />
         <!-- The Library: every game from every platform in one place -->
         <activity
             android:name=".pocket.library.LibraryActivity"

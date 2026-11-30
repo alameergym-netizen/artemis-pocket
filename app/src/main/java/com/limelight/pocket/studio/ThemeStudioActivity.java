@@ -51,7 +51,6 @@ public class ThemeStudioActivity extends ConsoleActivity {
     private static final String KEY_APPLY = "apply";
     private static final String KEY_CLOSE = "close";
     /** Presets with their own Horizon names come first. */
-    private static final int HORIZON_FIRST = 15;
 
     private HorizonLook applied;
     private HorizonLook preview;
@@ -320,12 +319,8 @@ public class ThemeStudioActivity extends ConsoleActivity {
         rowByKey.put(KEY_CLOSE, close);
         int appliedPreset = HorizonThemeStudio.presetIndex(applied);
 
-        header(R.string.horizon_studio_section_horizon);
-        for (int i = HORIZON_FIRST; i < PocketTheme.THEMES.length; i++) {
-            presetRow(i, appliedPreset);
-        }
         header(R.string.horizon_studio_section_classic);
-        for (int i = 0; i < HORIZON_FIRST; i++) {
+        for (int i = 0; i < PocketTheme.THEMES.length; i++) {
             presetRow(i, appliedPreset);
         }
 
@@ -739,7 +734,7 @@ public class ThemeStudioActivity extends ConsoleActivity {
 
     private String appliedKey() {
         int index = HorizonThemeStudio.presetIndex(applied);
-        return index >= 0 ? "preset:" + index : "preset:" + HORIZON_FIRST;
+        return index >= 0 ? "preset:" + index : "preset:0";
     }
 
     // ---- Text -------------------------------------------------------------------------------

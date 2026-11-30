@@ -234,6 +234,13 @@ if scene settings_home; then
   for i in $(seq 1 30); do key KEYCODE_DPAD_DOWN dpad 0.25; done
   sleep 1; shot 29_settings_stream_more
 fi
+if scene theme_studio; then
+  key KEYCODE_BUTTON_START gamepad 3
+  key KEYCODE_DPAD_RIGHT dpad 1
+  key KEYCODE_BUTTON_A gamepad 4; shot 35_theme_studio
+  key KEYCODE_DPAD_DOWN dpad 1.5; shot 35_theme_studio_next
+  key KEYCODE_BUTTON_R1 gamepad 2; shot 35_theme_studio_library
+fi
 if scene cloud_bx; then
   key KEYCODE_BUTTON_R1 gamepad 2
   key KEYCODE_BUTTON_R1 gamepad 3

@@ -1,0 +1,400 @@
+
+> Task :app:createNonRoot_gameReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksNonRoot_gameRelease
+> Task :framegen:extractDeepLinksRelease
+> Task :pyrowave:extractDeepLinksRelease
+> Task :app:parseNonRoot_gameReleaseLocalResources
+> Task :pyrowave:processReleaseManifest
+> Task :framegen:processReleaseManifest
+> Task :pyrowave:compileReleaseLibraryResources
+> Task :framegen:compileReleaseLibraryResources
+> Task :app:processNonRoot_gameReleaseMainManifest
+> Task :app:processNonRoot_gameReleaseManifest
+> Task :app:processNonRoot_gameReleaseManifestForPackage
+> Task :pyrowave:bundleLibCompileToJarRelease
+> Task :framegen:bundleLibCompileToJarRelease
+> Task :framegen:prepareReleaseArtProfile
+> Task :pyrowave:prepareReleaseArtProfile
+> Task :framegen:bundleLibRuntimeToJarRelease
+> Task :app:mergeNonRoot_gameReleaseArtProfile
+> Task :pyrowave:bundleLibRuntimeToJarRelease
+> Task :app:extractProguardFiles
+> Task :app:processNonRoot_gameReleaseJavaRes NO-SOURCE
+> Task :framegen:processReleaseJavaRes NO-SOURCE
+> Task :pyrowave:processReleaseJavaRes NO-SOURCE
+> Task :app:mergeNonRoot_gameReleaseStartupProfile
+> Task :app:mergeNonRoot_gameReleaseShaders
+> Task :app:compileNonRoot_gameReleaseShaders NO-SOURCE
+> Task :app:generateNonRoot_gameReleaseAssets UP-TO-DATE
+> Task :framegen:mergeReleaseShaders
+> Task :framegen:compileReleaseShaders NO-SOURCE
+> Task :framegen:generateReleaseAssets UP-TO-DATE
+> Task :framegen:mergeReleaseAssets
+> Task :pyrowave:mergeReleaseShaders
+> Task :pyrowave:compileReleaseShaders NO-SOURCE
+> Task :pyrowave:generateReleaseAssets UP-TO-DATE
+> Task :pyrowave:mergeReleaseAssets
+> Task :app:mergeNonRoot_gameReleaseAssets
+> Task :app:compressNonRoot_gameReleaseAssets
+> Task :app:extractNonRoot_gameReleaseVersionControlInfo
+> Task :app:collectNonRoot_gameReleaseDependencies
+> Task :app:sdkNonRoot_gameReleaseDependencyData
+> Task :app:validateSigningNonRoot_gameRelease
+> Task :app:writeNonRoot_gameReleaseAppMetadata
+> Task :app:writeNonRoot_gameReleaseSigningConfigVersions
+> Task :app:processNonRoot_gameReleaseResources
+> Task :app:mergeNonRoot_gameReleaseJavaResource
+
+> Task :app:compileNonRoot_gameReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :app:mergeNonRoot_gameReleaseGeneratedProguardFiles
+> Task :app:optimizeNonRoot_gameReleaseResources
+> Task :app:expandNonRoot_gameReleaseArtProfileWildcards
+> Task :app:minifyNonRoot_gameReleaseWithR8
+> Task :app:compileNonRoot_gameReleaseArtProfile
+> Task :app:packageNonRoot_gameRelease
+> Task :app:createNonRoot_gameReleaseApkListingFileRedirect
+> Task :app:assembleNonRoot_gameRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/artemis-pocket/artemis-pocket/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 3m 6s
+94 actionable tasks: 94 executed
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: BuildType 'debug' is both debuggable and has 'isMinifyEnabled' set to true.
+All code optimizations and obfuscation are disabled for debuggable builds.
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+
+> Configure project :framegen
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+
+> Configure project :pyrowave
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.0.12077973] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preNonRoot_gameReleaseBuild UP-TO-DATE
+> Task :app:generateNonRoot_gameReleaseBuildConfig UP-TO-DATE
+> Task :app:javaPreCompileNonRoot_gameRelease UP-TO-DATE
+> Task :framegen:preBuild UP-TO-DATE
+> Task :framegen:preReleaseBuild UP-TO-DATE
+> Task :framegen:writeReleaseAarMetadata UP-TO-DATE
+> Task :pyrowave:preBuild UP-TO-DATE
+> Task :pyrowave:preReleaseBuild UP-TO-DATE
+> Task :pyrowave:writeReleaseAarMetadata UP-TO-DATE
+> Task :app:checkNonRoot_gameReleaseAarMetadata UP-TO-DATE
+> Task :framegen:processReleaseNavigationResources UP-TO-DATE
+> Task :pyrowave:processReleaseNavigationResources UP-TO-DATE
+> Task :app:processNonRoot_gameReleaseNavigationResources UP-TO-DATE
+> Task :app:compileNonRoot_gameReleaseNavigationResources UP-TO-DATE
+> Task :app:generateNonRoot_gameReleaseResValues UP-TO-DATE
+> Task :framegen:generateReleaseResValues UP-TO-DATE
+> Task :framegen:generateReleaseResources UP-TO-DATE
+> Task :framegen:packageReleaseResources UP-TO-DATE
+> Task :pyrowave:generateReleaseResValues UP-TO-DATE
+> Task :pyrowave:generateReleaseResources UP-TO-DATE
+> Task :pyrowave:packageReleaseResources UP-TO-DATE
+> Task :app:mapNonRoot_gameReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateNonRoot_gameReleaseResources UP-TO-DATE
+> Task :app:mergeNonRoot_gameReleaseResources UP-TO-DATE
+> Task :app:packageNonRoot_gameReleaseResources UP-TO-DATE
+> Task :app:parseNonRoot_gameReleaseLocalResources UP-TO-DATE
+> Task :app:createNonRoot_gameReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksNonRoot_gameRelease UP-TO-DATE
+> Task :framegen:extractDeepLinksRelease UP-TO-DATE
+> Task :framegen:processReleaseManifest UP-TO-DATE
+> Task :pyrowave:extractDeepLinksRelease UP-TO-DATE
+> Task :pyrowave:processReleaseManifest UP-TO-DATE
+> Task :app:processNonRoot_gameReleaseMainManifest UP-TO-DATE
+> Task :app:processNonRoot_gameReleaseManifest UP-TO-DATE
+> Task :app:processNonRoot_gameReleaseManifestForPackage UP-TO-DATE
+> Task :framegen:compileReleaseLibraryResources UP-TO-DATE
+> Task :framegen:parseReleaseLocalResources UP-TO-DATE
+> Task :framegen:generateReleaseRFile UP-TO-DATE
+> Task :pyrowave:compileReleaseLibraryResources UP-TO-DATE
+> Task :pyrowave:parseReleaseLocalResources UP-TO-DATE
+> Task :pyrowave:generateReleaseRFile UP-TO-DATE
+> Task :app:processNonRoot_gameReleaseResources UP-TO-DATE
+> Task :framegen:javaPreCompileRelease UP-TO-DATE
+> Task :framegen:compileReleaseJavaWithJavac UP-TO-DATE
+> Task :framegen:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :pyrowave:javaPreCompileRelease UP-TO-DATE
+> Task :pyrowave:compileReleaseJavaWithJavac UP-TO-DATE
+> Task :pyrowave:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :app:compileNonRoot_gameReleaseJavaWithJavac UP-TO-DATE
+> Task :app:preNonRoot_gameReleaseUnitTestBuild UP-TO-DATE
+> Task :app:mergeNonRoot_gameReleaseShaders UP-TO-DATE
+> Task :app:compileNonRoot_gameReleaseShaders NO-SOURCE
+> Task :app:generateNonRoot_gameReleaseAssets UP-TO-DATE
+> Task :framegen:mergeReleaseShaders UP-TO-DATE
+> Task :framegen:compileReleaseShaders NO-SOURCE
+> Task :framegen:generateReleaseAssets UP-TO-DATE
+> Task :framegen:mergeReleaseAssets UP-TO-DATE
+> Task :pyrowave:mergeReleaseShaders UP-TO-DATE
+> Task :pyrowave:compileReleaseShaders NO-SOURCE
+> Task :pyrowave:generateReleaseAssets UP-TO-DATE
+> Task :pyrowave:mergeReleaseAssets UP-TO-DATE
+> Task :app:javaPreCompileNonRoot_gameReleaseUnitTest
+> Task :app:mergeNonRoot_gameReleaseAssets UP-TO-DATE
+> Task :app:bundleNonRoot_gameReleaseClassesToRuntimeJar
+> Task :app:bundleNonRoot_gameReleaseClassesToCompileJar
+> Task :app:packageNonRoot_gameReleaseUnitTestForUnitTest
+
+> Task :app:compileNonRoot_gameReleaseUnitTestJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:processNonRoot_gameReleaseUnitTestManifest
+> Task :app:processNonRoot_gameReleaseJavaRes NO-SOURCE
+> Task :app:processNonRoot_gameReleaseUnitTestJavaRes NO-SOURCE
+> Task :framegen:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :framegen:processReleaseJavaRes NO-SOURCE
+> Task :app:generateNonRoot_gameReleaseUnitTestConfig
+> Task :pyrowave:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :pyrowave:processReleaseJavaRes NO-SOURCE
+
+> Task :app:testNonRoot_gameReleaseUnitTest
+
+MacroTest > actions_macroSlots PASSED
+
+MacroTest > parse_rejectsGarbageAndEmpty PASSED
+
+MacroTest > encodeAndParse_roundTrip PASSED
+
+MacroTest > padMapping_controllerButtonsAndPairs PASSED
+
+MacroTest > recording_neverGoesBackInTimeOrPastTheLimits PASSED
+
+MacroTest > gestures_anyControllerButtonCanBeHeldLive PASSED
+
+MacroTest > recording_startsAtFirstPressAndEndsReleased PASSED
+
+MacroTest > describe_listsPressesInOrder PASSED
+
+MacroTest > padMapping_changedBitsOneByOne PASSED
+
+DeviceInfoPanelTest > makers PASSED
+
+DeviceInfoPanelTest > chipNames PASSED
+
+HeadphonesNoiseControlTest > confirmedOnlyAfterMatchingAckAndReadback PASSED
+
+HeadphonesNoiseControlTest > rejectedAckNeverConfirmsEvenIfModeMatches PASSED
+
+HeadphonesNoiseControlTest > wrongModelNeverWrites PASSED
+
+HeadphonesNoiseControlTest > allFixedVectorsAreValidAndModelSpecific PASSED
+
+HeadphonesNoiseControlTest > cancelledBeforeWriteNeverSendsChange PASSED
+
+HeadphonesNoiseControlTest > acceptedButDifferentLevelNeverConfirms PASSED
+
+HeadphonesNoiseControlTest > autoLevelAcceptsOnlyKnownReportedAncLevel PASSED
+
+HeadphonesNoiseControlTest > noWriteWhenAlreadySelectedOrUnsupportedState PASSED
+
+HeadphonesProbeTest > truncatedFrameFails PASSED
+
+HeadphonesProbeTest > splitReadUsesOnlyThreeQueries PASSED
+
+HeadphonesProbeTest > unrelatedRepliesAreBounded PASSED
+
+HeadphonesProbeTest > wrongModelStopsBeforeOtherQueries PASSED
+
+HeadphonesProbeTest > oversizedFrameFails PASSED
+
+HeadphonesReadbackTest > corruptTruncatedDuplicateAndFragmentRejected PASSED
+
+HeadphonesReadbackTest > noiseModeUsesOnlyReportedMode PASSED
+
+HeadphonesReadbackTest > unsolicitedBatteryReport PASSED
+
+HeadphonesReadbackTest > knownRequestAndReply PASSED
+
+HeadphonesReadbackTest > missingAndOutOfRangeAreUnknown PASSED
+
+HeadphonesSelectionTest > twoAvailableMatchingDevicesRequireChoice PASSED
+
+HeadphonesSelectionTest > pairedOnlyDoesNotAutomaticallyConnect PASSED
+
+HeadphonesSelectionTest > uniqueAvailableFreeBudsSelected PASSED
+
+HeadphonesSelectionTest > noNameGuessForOtherModel PASSED
+
+ExtraParsersTest > youtube_firstVideoOfResults PASSED
+
+ExtraParsersTest > play_fallsBackToMetaTags PASSED
+
+ExtraParsersTest > igdb_nothingWhenNoSameName PASSED
+
+ExtraParsersTest > igdb_picksTheMainGameAndReadsEverything PASSED
+
+ExtraParsersTest > play_readsTheAppPage PASSED
+
+InfoParsersTest > bestMatch_aDifferentGameIsNoMatch PASSED
+
+InfoParsersTest > steamDetails_readsEverythingThePageShows PASSED
+
+InfoParsersTest > bestMatch_editionsAndMarksDontMatter PASSED
+
+InfoParsersTest > wikipedia_searchAndBestTitle PASSED
+
+InfoParsersTest > htmlToText_keepsParagraphsAndLists PASSED
+
+InfoParsersTest > bestMatch_exactNameWins PASSED
+
+InfoParsersTest > gameInfo_releaseYearAndTrailer PASSED
+
+InfoParsersTest > bestMatch_skipsSoundtracksDemosAndDlc PASSED
+
+InfoParsersTest > normalize_tidiesNames PASSED
+
+InfoParsersTest > wikipedia_summary PASSED
+
+InfoParsersTest > steamDetails_trailers_preferHighlightAndPlayableStreams PASSED
+
+InfoParsersTest > steamDetails_failureOrWrongIdIsNull PASSED
+
+InfoParsersTest > steamSearch_keepsAppsInOrder PASSED
+
+RatingsTest > platformColumns PASSED
+
+RatingsTest > steamWords PASSED
+
+RatingsTest > aggregatesFirstThenCritics PASSED
+
+RatingsTest > noBox PASSED
+
+PcLibraryTest > parse_installingAndOtherStores PASSED
+
+PcLibraryTest > parse_readsEveryField PASSED
+
+PcLibraryTest > parse_rejectsGarbage PASSED
+
+PcLibraryTest > merge_addsOwnedGamesNotOnThePc PASSED
+
+PcLibraryTest > labels PASSED
+
+PcLibraryTest > webApi_vanityAndOwnedGames PASSED
+
+PcLibraryTest > sortAndFilter PASSED
+
+PcLibraryTest > accountInput_readsWhatPeopleType PASSED
+
+PcLibraryTest > parse_playtimeKindAndNewSources PASSED
+
+PcLibraryTest > normalize_matchesNamesFromDifferentPlaces PASSED
+
+RetroTest > retroArchCommand PASSED
+
+RetroTest > standaloneCommands PASSED
+
+RetroTest > customSystemsReplaceAndAdd PASSED
+
+RetroTest > cleansNames PASSED
+
+RetroTest > readsGamelist PASSED
+
+RetroTest > scansLikeEsde PASSED
+
+RetroTest > quotedValuesAndArrays PASSED
+
+RetroTest > readsEsdeFiles PASSED
+
+[Incubating] Problems report is available at: file:///home/runner/work/artemis-pocket/artemis-pocket/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 19s
+60 actionable tasks: 8 executed, 52 up-to-date

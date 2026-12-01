@@ -1,0 +1,8 @@
+114:C/C++: /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/bits/fortify/fcntl.h:72:9: note: from 'diagnose_if' attribute on 'open':
+119:C/C++: /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/sys/cdefs.h:150:54: note: expanded from macro '__clang_warning_if'
+232:Note: Some input files use or override a deprecated API.
+233:Note: Recompile with -Xlint:deprecation for details.
+234:Note: Some input files use unchecked or unsafe operations.
+235:Note: Recompile with -Xlint:unchecked for details.
+414:Note: Some input files use or override a deprecated API.
+415:Note: Recompile with -Xlint:deprecation for details.

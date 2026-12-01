@@ -63,6 +63,8 @@ public final class UniversalLibrary {
         public final List<Way> ways = new ArrayList<>();
         public long last;
         public long seconds;
+        /** Marked as a favourite (on any of its ways). */
+        public boolean favorite;
 
         Game(String key, String title) {
             this.key = key;
@@ -220,6 +222,10 @@ public final class UniversalLibrary {
                 t += PlayTime.seconds(app, w.item);
             }
             g.seconds = t;
+            try {
+                g.favorite = LibraryFavorites.any(app, g, lib);
+            } catch (RuntimeException ignored) {
+            }
         }
         return out;
     }

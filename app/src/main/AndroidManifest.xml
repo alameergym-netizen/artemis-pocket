@@ -112,6 +112,11 @@
             android:exported="true">
         </provider>
         <receiver android:name=".StartExternalDisplayControlReceiver" />
+        <receiver android:name=".pocket.romm.RomMDownloads" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.DOWNLOAD_COMPLETE" />
+            </intent-filter>
+        </receiver>
         <!-- Samsung multi-window support -->
         <uses-library
             android:name="com.sec.android.app.multiwindow"

@@ -1529,6 +1529,21 @@ public class QuickSettingsActivity extends ConsoleActivity {
                 () -> PocketPrefs.showLatency(this),
                 value -> prefs().edit().putBoolean(PocketPrefs.KEY_SHOW_LATENCY, value).apply());
 
+        addHeader(R.string.pocket_header_romm);
+        addAction(getString(R.string.pocket_romm_title), getString(R.string.pocket_romm_settings_sub),
+                () -> com.limelight.pocket.romm.RomMServer.configured(this)
+                        ? android.net.Uri.parse(com.limelight.pocket.romm.RomMServer.url(this)).getHost()
+                        : getString(R.string.pocket_romm_not_set),
+                () -> new com.limelight.pocket.romm.RomMBrowser(this).open());
+        if (com.limelight.pocket.romm.RomMServer.configured(this)) {
+            addAction(getString(R.string.pocket_romm_change), null, null,
+                    () -> new com.limelight.pocket.romm.RomMBrowser(this).signIn());
+            addAction(getString(R.string.pocket_romm_forget), null, null, () -> {
+                com.limelight.pocket.romm.RomMServer.forget(this);
+                refreshRows();
+            });
+        }
+
         addHeader(R.string.pocket_header_trophies);
 
         addAction(getString(R.string.pocket_set_ra), getString(R.string.pocket_set_ra_sub),

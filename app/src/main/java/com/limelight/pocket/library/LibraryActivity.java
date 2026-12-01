@@ -71,14 +71,15 @@ public class LibraryActivity extends ConsoleActivity {
 
     // The fixed filters (the collections come after them)
     private static final int F_ALL = 0;
-    private static final int F_PLAYING = 1;
-    private static final int F_BACKLOG = 2;
-    private static final int F_FINISHED = 3;
-    private static final int F_PC = 4;
-    private static final int F_ANDROID = 5;
-    private static final int F_RETRO = 6;
-    private static final int F_CLOUD = 7;
-    private static final int FIXED = 8;
+    private static final int F_FAVORITES = 1;
+    private static final int F_PLAYING = 2;
+    private static final int F_BACKLOG = 3;
+    private static final int F_FINISHED = 4;
+    private static final int F_PC = 5;
+    private static final int F_ANDROID = 6;
+    private static final int F_RETRO = 7;
+    private static final int F_CLOUD = 8;
+    private static final int FIXED = 9;
 
     public static void open(Activity from) {
         PocketSounds.play(from, PocketSounds.OPEN);
@@ -276,6 +277,8 @@ public class LibraryActivity extends ConsoleActivity {
         switch (f) {
             case F_ALL:
                 return getString(R.string.pocket_ul_all);
+            case F_FAVORITES:
+                return getString(R.string.pocket_ul_favorites);
             case F_PLAYING:
                 return getString(R.string.pocket_ul_status_playing);
             case F_BACKLOG:
@@ -302,6 +305,8 @@ public class LibraryActivity extends ConsoleActivity {
         switch (filter) {
             case F_ALL:
                 return true;
+            case F_FAVORITES:
+                return g.favorite;
             case F_PLAYING:
                 return GameShelf.status(this, g.key) == GameShelf.PLAYING;
             case F_BACKLOG:
@@ -455,9 +460,12 @@ public class LibraryActivity extends ConsoleActivity {
             PocketMotion.swapText(title, g.title, dir);
         }
         StringBuilder m = new StringBuilder();
+        if (g.favorite) {
+            m.append("\u2605");
+        }
         int status = GameShelf.status(this, g.key);
         if (status != GameShelf.NONE) {
-            m.append(getString(GameShelf.statusLabel(status)));
+            m.append(m.length() > 0 ? "  " : "").append(getString(GameShelf.statusLabel(status)));
         }
         String played = g.seconds >= 60 ? PlayTime.format(this, g.seconds) : null;
         if (played != null) {
@@ -633,6 +641,19 @@ public class LibraryActivity extends ConsoleActivity {
                     : w.platform == UniversalLibrary.PLATFORM_RETRO ? "GAMEPAD" : "APPS"));
         }
         items.add(StreamMenuView.Item.header(getString(R.string.pocket_ul_yours)));
+        items.add(StreamMenuView.Item.value(getString(R.string.pocket_ul_favorite),
+                getString(g.favorite ? R.string.pocket_on : R.string.pocket_off), direction -> {
+                    final boolean now = !g.favorite;
+                    g.favorite = now;
+                    final android.content.Context app = getApplicationContext();
+                    io.execute(() -> LibraryFavorites.set(app, g, now));
+                    PocketSounds.play(this, now ? PocketSounds.TOGGLE_ON : PocketSounds.TOGGLE_OFF);
+                    cards.notifyItemChanged(heroPos);
+                    int keep = heroPos;
+                    heroPos = -2;
+                    updateHero(keep);
+                    return getString(now ? R.string.pocket_on : R.string.pocket_off);
+                }).withIcon("STAR"));
         items.add(StreamMenuView.Item.value(getString(R.string.pocket_ul_status),
                 getString(GameShelf.statusLabel(GameShelf.status(this, g.key))), direction -> {
                     int s = (GameShelf.status(this, g.key) + direction + GameShelf.STATUS_COUNT) % GameShelf.STATUS_COUNT;
@@ -823,7 +844,7 @@ public class LibraryActivity extends ConsoleActivity {
         public void onBindViewHolder(@NonNull Holder h, int position) {
             UniversalLibrary.Game g = shown.get(position);
             h.key = g.key;
-            h.name.setText(g.title);
+            h.name.setText(g.favorite ? "\u2605 " + g.title : g.title);
             h.name.setVisibility(View.VISIBLE);
             h.cover.setImageDrawable(null);
             StringBuilder b = new StringBuilder();

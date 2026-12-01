@@ -1,0 +1,38 @@
+// PyroWave, the intra-only GPU wavelet codec Vibepollo streams (Themaister's pyrowave, MIT, as
+// vendored for Vibepollo by Nonary's moonlight-qt), decoded with Vulkan and drawn to the stream's
+// surface. Its native part needs Vulkan 1.3 (Android 10+) and is only loaded there.
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'com.limelight.pyrowave'
+    compileSdk = 36
+    ndkVersion "27.0.12077973"
+
+    defaultConfig {
+        minSdk 21
+        ndk {
+            abiFilters(*((project.findProperty('pocketAbis') ?: 'arm64-v8a').toString().split(',')))
+        }
+        externalNativeBuild {
+            cmake {
+                cppFlags "-std=c++17", "-DNDEBUG", "-ffunction-sections", "-fdata-sections",
+                        "-Wno-deprecated-declarations"
+                arguments "-DANDROID_STL=c++_static", "-DANDROID_PLATFORM=android-29",
+                        "-DCMAKE_BUILD_TYPE=Release",
+                        "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,--gc-sections,--icf=safe"
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path "src/main/cpp/CMakeLists.txt"
+            version "3.22.1"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}

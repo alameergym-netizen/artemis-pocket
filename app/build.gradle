@@ -193,6 +193,7 @@ dependencies {
     implementation 'androidx.webkit:webkit:1.11.0'
     // Lossless Scaling frame generation, built in (Android 10+, on the user's own Lossless.dll)
     implementation project(':framegen')
+    implementation project(':pyrowave')
 
     // Unit test dependencies
     testImplementation 'junit:junit:4.13.2'

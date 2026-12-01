@@ -20,6 +20,9 @@ public class MoonBridge {
     public static final int VIDEO_FORMAT_MASK_H264 = 0x000F;
     public static final int VIDEO_FORMAT_MASK_H265 = 0x0F00;
     public static final int VIDEO_FORMAT_MASK_AV1 = 0xF000;
+    // PyroWave (Vibepollo's extension): every frame intra-coded, decoded with Vulkan
+    public static final int VIDEO_FORMAT_PYROWAVE = 0x010000;
+    public static final int VIDEO_FORMAT_MASK_PYROWAVE = 0x0F0000;
     public static final int VIDEO_FORMAT_MASK_10BIT = 0x2200;
 
     public static final int BUFFER_TYPE_PICDATA = 0;

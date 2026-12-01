@@ -335,6 +335,8 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
     private boolean pocketLsfg;
     /** Lossless Scaling, built in: Android 10+ and a Lossless.dll loaded (else the stream plays without). */
     private boolean pocketLsfgBuiltIn;
+    /** PyroWave asked of the host (it decides: without it, the usual codecs). */
+    private boolean pocketPyroWave;
     private boolean pocketLsfgPaused;
     private boolean pocketWarned24;
     private com.limelight.pocket.ui.LaunchOverlay pocketLaunchOverlay;
@@ -479,6 +481,14 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
                 || (pocketProfileFrameGen == com.limelight.pocket.GameProfile.FRAME_GEN_DEFAULT && PocketPrefs.frameGenEnabled(this));
         pocketLsfg = pocketProfileFrameGen == com.limelight.pocket.GameProfile.FRAME_GEN_LSFG
                 || (pocketProfileFrameGen == com.limelight.pocket.GameProfile.FRAME_GEN_DEFAULT && PocketPrefs.frameGenLsfg(this));
+        // PyroWave (Vibepollo): every frame decoded with Vulkan straight to the stream's surface,
+        // so nothing may sit between them (frame generation draws there too); 8-bit SDR
+        pocketPyroWave = PocketPrefs.pyroWave(this) && com.limelight.pyrowave.PyroWave.supported();
+        if (pocketPyroWave) {
+            pocketFrameGen = false;
+            pocketLsfg = false;
+            prefConfig.enableHdr = false;
+        }
         if (pocketFrameGen || pocketLsfg) {
             float maxHz = pocketMaxRefreshRate();
             if (maxHz >= 89) {
@@ -910,6 +920,10 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
             if (willStreamHdr && decoderRenderer.isAv1Main10Supported()) {
                 supportedVideoFormats |= MoonBridge.VIDEO_FORMAT_AV1_MAIN10;
             }
+        }
+        if (pocketPyroWave) {
+            // Chosen whenever the host offers it (Vibepollo with PyroWave Support on)
+            supportedVideoFormats |= MoonBridge.VIDEO_FORMAT_PYROWAVE;
         }
 
         int gamepadMask = ControllerHandler.getAttachedControllerMask(this);
@@ -2003,6 +2017,8 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
                 selectedVideoFormat += "HEVC";
             } else if ((videoFormat & MoonBridge.VIDEO_FORMAT_MASK_AV1) != 0) {
                 selectedVideoFormat += "AV1";
+            } else if ((videoFormat & MoonBridge.VIDEO_FORMAT_MASK_PYROWAVE) != 0) {
+                selectedVideoFormat += "PyroWave";
             }
             else {
                 selectedVideoFormat += "UNKNOWN";
@@ -2937,6 +2953,10 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
         int override = getIntent().getIntExtra(ResumeTicket.EXTRA_BITRATE, 0);
         if (override > 0) {
             return override;
+        }
+        if (pocketPyroWave && !metered) {
+            // PyroWave needs hundreds of megabits; its own rate (the host's per-frame ceiling)
+            return PocketPrefs.pyroWaveBitrateKbps(this);
         }
         if (metered || usb) {
             return configured;

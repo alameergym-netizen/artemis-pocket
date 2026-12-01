@@ -51,3 +51,6 @@
 # Console logos (androidsvg)
 -keep class com.caverock.androidsvg.** { *; }
 -dontwarn com.caverock.androidsvg.**
+
+# PyroWave decoder (JNI)
+-keep class com.limelight.pyrowave.PyroWave { native <methods>; }

@@ -626,6 +626,42 @@ public class QuickSettingsActivity extends ConsoleActivity {
                 () -> indexOf(codecValues, prefs().getString("video_format", "auto")),
                 index -> prefs().edit().putString("video_format", codecValues[index]).apply(), null);
 
+        // PyroWave: Vibepollo's own codec, when the host offers it
+        addToggle(getString(R.string.pocket_pw_title), getString(R.string.pocket_pw_sub),
+                () -> PocketPrefs.pyroWave(this),
+                value -> {
+                    if (value && !com.limelight.pyrowave.PyroWave.supported()) {
+                        String why = com.limelight.pyrowave.PyroWave.whyUnsupported();
+                        Toast.makeText(this, getString(R.string.pocket_pw_unsupported, why != null ? why : "?"),
+                                Toast.LENGTH_LONG).show();
+                        refreshRows();
+                        return;
+                    }
+                    prefs().edit().putBoolean(PocketPrefs.KEY_PYROWAVE, value).apply();
+                    if (value) {
+                        Toast.makeText(this, R.string.pocket_pw_on_toast, Toast.LENGTH_LONG).show();
+                    }
+                });
+        {
+            final int[] mbps = PocketPrefs.PYROWAVE_MBPS;
+            String[] mbpsLabels = new String[mbps.length];
+            for (int i = 0; i < mbps.length; i++) {
+                mbpsLabels[i] = mbps[i] + " Mbps";
+            }
+            addChoice(getString(R.string.pocket_pw_bitrate), getString(R.string.pocket_pw_bitrate_sub), mbpsLabels,
+                    () -> {
+                        int now = PocketPrefs.pyroWaveBitrateKbps(this) / 1000;
+                        for (int i = 0; i < mbps.length; i++) {
+                            if (mbps[i] == now) {
+                                return i;
+                            }
+                        }
+                        return 2;
+                    },
+                    index -> prefs().edit().putInt(PocketPrefs.KEY_PYROWAVE_BITRATE, mbps[index] * 1000).apply(),
+                    null);
+        }
+
         final String[] pacingValues = {"latency", "balanced", "smoothness"};
         final String[] pacingLabels = {getString(R.string.pocket_pacing_latency), getString(R.string.pocket_pacing_balanced),
                 getString(R.string.pocket_pacing_smooth)};

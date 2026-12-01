@@ -1993,4 +1993,10 @@
     <string name="pocket_widget_buds">HEADPHONES</string>
     <string name="pocket_widget_buds_name">FreeBuds 7i</string>
     <string name="pocket_widget_buds_none">No FreeBuds 7i paired</string>
+    <string name="pocket_pw_title">PyroWave (Vibepollo)</string>
+    <string name="pocket_pw_sub">Vibepollo\'s own codec when the PC offers it (PyroWave Support on): every frame on its own, decoded on the GPU in a millisecond or two, but it needs hundreds of Mbps (5 GHz Wi-Fi close to the router, or USB). Without it, the usual codecs.</string>
+    <string name="pocket_pw_unsupported">This handheld can\'t decode PyroWave: %1$s</string>
+    <string name="pocket_pw_on_toast">PyroWave on: frame generation is off while it is (it draws to the screen itself)</string>
+    <string name="pocket_pw_bitrate">PyroWave bitrate</string>
+    <string name="pocket_pw_bitrate_sub">About 200 Mbps is clean at 1080p60; more for 120 FPS. Too much for the Wi-Fi drops frames.</string>
 </resources>

@@ -403,6 +403,21 @@ public final class PocketPrefs {
         return FRAME_GEN_LSFG.equals(frameGen(context));
     }
 
+    // ---- PyroWave (Vibepollo's intra-only GPU codec) -----------------------------------------
+
+    public static final String KEY_PYROWAVE = "pocket_pyrowave";
+    public static final String KEY_PYROWAVE_BITRATE = "pocket_pyrowave_kbps";
+    public static final int[] PYROWAVE_MBPS = {100, 150, 200, 300, 400, 500, 700};
+
+    /** Ask the host for PyroWave (it decides; without it, the usual codecs). */
+    public static boolean pyroWave(Context context) {
+        return prefs(context).getBoolean(KEY_PYROWAVE, false);
+    }
+
+    public static int pyroWaveBitrateKbps(Context context) {
+        return prefs(context).getInt(KEY_PYROWAVE_BITRATE, 200000);
+    }
+
     // ---- v3: sound styles & levels, live glass, auto-recovery, stream modes --------------
 
     public static final String KEY_SOUND_STYLE = "pocket_sound_style";

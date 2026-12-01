@@ -133,6 +133,10 @@ public class MediaCodecDecoderRenderer extends VideoDecoderRenderer implements C
     private boolean invertResolution;
     private int videoFormat;
     private Surface renderTarget;
+    /** PyroWave (Vibepollo): decoded with Vulkan straight to renderTarget, no MediaCodec. */
+    private boolean pyroWaveMode;
+    private long pyroWave;
+    private int pyroWaveDropped;
     private volatile boolean stopping;
     private CrashListener crashListener;
     private boolean reportedCrash;
@@ -801,6 +805,19 @@ public class MediaCodecDecoderRenderer extends VideoDecoderRenderer implements C
         this.initialHeight = invertResolution ? width : height;
         this.videoFormat = format;
         this.refreshRate = redrawRate;
+
+        if ((format & MoonBridge.VIDEO_FORMAT_MASK_PYROWAVE) != 0) {
+            // Every frame decoded on the GPU and drawn to the stream's surface; no MediaCodec
+            pyroWaveMode = true;
+            pyroWave = com.limelight.pyrowave.PyroWave.create(renderTarget, width, height,
+                    getPreferredColorSpace(), getPreferredColorRange() == MoonBridge.COLOR_RANGE_FULL);
+            if (pyroWave == 0) {
+                LimeLog.severe("PyroWave: " + com.limelight.pyrowave.PyroWave.lastError(0));
+                return -1;
+            }
+            LimeLog.info("PyroWave: decoding " + width + "x" + height + " with Vulkan");
+            return 0;
+        }
 
         return initializeDecoder(false);
     }
@@ -1574,6 +1591,9 @@ public class MediaCodecDecoderRenderer extends VideoDecoderRenderer implements C
 
     @Override
     public void start() {
+        if (pyroWaveMode) {
+            return;
+        }
         startRendererThread();
         startChoreographerThread();
     }
@@ -1629,6 +1649,9 @@ public class MediaCodecDecoderRenderer extends VideoDecoderRenderer implements C
         }
 
         // Wait for the renderer thread to shut down
+        if (rendererThread == null) {
+            return;
+        }
         try {
             rendererThread.join();
         } catch (InterruptedException e) {
@@ -1643,7 +1666,57 @@ public class MediaCodecDecoderRenderer extends VideoDecoderRenderer implements C
 
     @Override
     public void cleanup() {
+        if (pyroWaveMode) {
+            synchronized (this) {
+                com.limelight.pyrowave.PyroWave.destroy(pyroWave);
+                pyroWave = 0;
+            }
+            return;
+        }
         videoDecoder.release();
+    }
+
+    /** One PyroWave frame: decoded and shown (the stats as for any frame). */
+    private int submitPyroWave(byte[] data, int length, char frameHostProcessingLatency,
+                               long receiveTimeMs, long enqueueTimeMs) {
+        if (frameHostProcessingLatency != 0) {
+            if (activeWindowVideoStats.minHostProcessingLatency != 0) {
+                activeWindowVideoStats.minHostProcessingLatency = (char) Math.min(activeWindowVideoStats.minHostProcessingLatency, frameHostProcessingLatency);
+            } else {
+                activeWindowVideoStats.minHostProcessingLatency = frameHostProcessingLatency;
+            }
+            activeWindowVideoStats.framesWithHostProcessingLatency += 1;
+        }
+        activeWindowVideoStats.maxHostProcessingLatency = (char) Math.max(activeWindowVideoStats.maxHostProcessingLatency, frameHostProcessingLatency);
+        activeWindowVideoStats.totalHostProcessingLatency += frameHostProcessingLatency;
+        activeWindowVideoStats.totalFramesReceived++;
+        activeWindowVideoStats.totalFrames++;
+        if (!FRAME_RENDER_TIME_ONLY) {
+            activeWindowVideoStats.totalTimeMs += enqueueTimeMs - receiveTimeMs;
+        }
+
+        long start = SystemClock.uptimeMillis();
+        int result;
+        synchronized (this) {
+            result = com.limelight.pyrowave.PyroWave.decode(pyroWave, data, length);
+        }
+        long took = SystemClock.uptimeMillis() - start;
+        activeWindowVideoStats.decoderTimeMs += took;
+        if (!FRAME_RENDER_TIME_ONLY) {
+            activeWindowVideoStats.totalTimeMs += took;
+        }
+        if (result == com.limelight.pyrowave.PyroWave.DECODED) {
+            activeWindowVideoStats.totalFramesRendered++;
+        }
+        else if (result == com.limelight.pyrowave.PyroWave.FAILED) {
+            LimeLog.severe("PyroWave: " + com.limelight.pyrowave.PyroWave.lastError(pyroWave));
+            throw new RendererException(this, new IllegalStateException("PyroWave decoder lost the GPU"));
+        }
+        else if (pyroWaveDropped++ < 20) {
+            LimeLog.warning("PyroWave: frame dropped: " + com.limelight.pyrowave.PyroWave.lastError(pyroWave));
+        }
+        // Every frame stands alone: nothing to ask the host for
+        return MoonBridge.DR_OK;
     }
 
     @Override
@@ -1798,6 +1871,8 @@ public class MediaCodecDecoderRenderer extends VideoDecoderRenderer implements C
                     decoder = hevcDecoder.getName();
                 } else if ((videoFormat & MoonBridge.VIDEO_FORMAT_MASK_AV1) != 0) {
                     decoder = av1Decoder.getName();
+                } else if ((videoFormat & MoonBridge.VIDEO_FORMAT_MASK_PYROWAVE) != 0) {
+                    decoder = "PyroWave (Vulkan)";
                 } else {
                     decoder = "(unknown)";
                 }
@@ -1904,6 +1979,11 @@ public class MediaCodecDecoderRenderer extends VideoDecoderRenderer implements C
             lastWindowVideoStats.copy(activeWindowVideoStats);
             activeWindowVideoStats.clear();
             activeWindowVideoStats.measurementStartTimestamp = SystemClock.uptimeMillis();
+        }
+
+        if (pyroWaveMode) {
+            return submitPyroWave(decodeUnitData, decodeUnitLength, frameHostProcessingLatency,
+                    receiveTimeMs, enqueueTimeMs);
         }
 
         boolean csdSubmittedForThisFrame = false;

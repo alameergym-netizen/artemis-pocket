@@ -660,6 +660,66 @@ public final class WidgetCards {
         }
     }
 
+    /**
+     * FreeBuds 7i: each bud's and the case's battery and the noise mode, read from the buds
+     * themselves when the shelf shows (at most once a minute); A opens Nexus Control to change it.
+     */
+    static final class BudsCard extends Card {
+        private final TextView name;
+        private final TextView battery;
+        private final TextView mode;
+        private final com.limelight.pocket.device.headphones.BudsControl buds;
+        private long readAt;
+
+        BudsCard(Context c, String kind) {
+            super(c, kind, 250);
+            FrameLayout l = layer();
+            l.setBackground(glass());
+            LinearLayout col = column(Gravity.CENTER_VERTICAL);
+            col.setPadding(dp(16), dp(14), dp(16), dp(14));
+            l.addView(col, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            col.addView(caption(c.getString(R.string.pocket_widget_buds)));
+            name = text(17f, 0xFFFFFFFF, PocketFonts.semibold());
+            name.setMaxLines(1);
+            col.addView(name, wrap(10));
+            battery = text(12.5f, 0xF2FFFFFF, PocketFonts.medium());
+            Drawable g = PocketIcons.drawable("HEADPHONES", dp(14), 0xB3FFFFFF);
+            g.setBounds(0, 0, dp(14), dp(14));
+            battery.setCompoundDrawablesRelative(g, null, null, null);
+            battery.setCompoundDrawablePadding(dp(8));
+            col.addView(battery, wrap(10));
+            mode = text(12.5f, 0xB3FFFFFF, PocketFonts.medium());
+            col.addView(mode, wrap(6));
+            buds = new com.limelight.pocket.device.headphones.BudsControl(c, this::show);
+            update();
+        }
+
+        private void show() {
+            Context c = getContext();
+            name.setText(buds.title());
+            battery.setText(buds.detail());
+            mode.setText(buds.busy() ? "\u2026" : buds.connected() ? buds.modeLabel()
+                    : c.getString(R.string.pocket_buds_not_connected));
+        }
+
+        @Override
+        void update() {
+            Context c = getContext();
+            if (!com.limelight.pocket.device.headphones.BudsControl.present(c)) {
+                name.setText(R.string.pocket_buds_title);
+                battery.setText(R.string.pocket_widget_buds_none);
+                mode.setText("");
+                return;
+            }
+            long now = android.os.SystemClock.elapsedRealtime();
+            if (readAt == 0 || now - readAt > 60_000) {
+                readAt = now;
+                buds.read();
+            }
+            show();
+        }
+    }
+
     /** The battery: a ring that fills, green / amber / red, its number inside, a bolt when charging. */
     static final class BatteryRing extends View {
         private final Paint track = new Paint(Paint.ANTI_ALIAS_FLAG);

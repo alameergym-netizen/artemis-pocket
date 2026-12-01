@@ -1990,4 +1990,7 @@
     <string name="pocket_ra_failed">Couldn\'t reach RetroArch</string>
     <string name="pocket_ra_ring">Use the RetroArch ring (save, load, slots, speed, pause, menu, reset)</string>
     <string name="pocket_ra_ring_done">Its radial menu now has RetroArch\'s actions. In RetroArch turn on Settings › Network › Network Commands.</string>
+    <string name="pocket_widget_buds">HEADPHONES</string>
+    <string name="pocket_widget_buds_name">FreeBuds 7i</string>
+    <string name="pocket_widget_buds_none">No FreeBuds 7i paired</string>
 </resources>

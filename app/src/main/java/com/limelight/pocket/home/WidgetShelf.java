@@ -63,8 +63,9 @@ public final class WidgetShelf {
     private static final String WEATHER = "weather";
     private static final String WEEK = "week";
     private static final String NEWS = "news";
+    private static final String BUDS = "buds";
     private static final String APP_WIDGET = "aw:";
-    private static final String[] BUILT_IN = {CLOCK, NOW_PLAYING, WEATHER, WEEK, NEWS, NOTIFICATIONS, DEVICE, PCS};
+    private static final String[] BUILT_IN = {CLOCK, NOW_PLAYING, WEATHER, WEEK, NEWS, NOTIFICATIONS, DEVICE, PCS, BUDS};
     private static final int HOST_ID = 0x504E;
     static final int REQUEST_BIND = 7411;
     static final int REQUEST_CONFIGURE = 7412;
@@ -355,6 +356,9 @@ public final class WidgetShelf {
             case NEWS:
                 card = new WidgetCards.NewsCard(activity, kind);
                 break;
+            case BUDS:
+                card = new WidgetCards.BudsCard(activity, kind);
+                break;
             default:
                 card = new WidgetCards.PcsCard(activity, kind);
                 break;
@@ -437,6 +441,7 @@ public final class WidgetShelf {
                 return;
             case DEVICE:
             case CLOCK:
+            case BUDS:
                 // Nexus Control: the glass panel with the handheld's controls
                 com.limelight.pocket.global.ControlCenterActivity.open(activity);
                 return;
@@ -546,7 +551,7 @@ public final class WidgetShelf {
         List<String> have = widgets();
         int[] names = {R.string.pocket_widget_clock, R.string.pocket_widget_now_playing, R.string.pocket_widget_weather,
                 R.string.pocket_widget_week, R.string.pocket_widget_news, R.string.pocket_device_notifications, R.string.pocket_device_device,
-                R.string.pocket_widget_pcs};
+                R.string.pocket_widget_pcs, R.string.pocket_widget_buds_name};
         for (int i = 0; i < BUILT_IN.length; i++) {
             final String kind = BUILT_IN[i];
             if (have.contains(kind)) {

@@ -917,8 +917,10 @@ struct Session {
             v.swizzle = VK_COMPONENT_SWIZZLE_IDENTITY;
             v.layout = VK_IMAGE_LAYOUT_GENERAL;
         }
+        // (PyroWave reads a wait value of 0 as a binary semaphore: before the first draw there's
+        // nothing to wait for anyway)
         pyrowave_gpu_sync_operation acquire = {};
-        acquire.sync = {timeline, timelineValue};
+        acquire.sync = {timelineValue != 0 ? timeline : VK_NULL_HANDLE, timelineValue};
         pyrowave_gpu_sync_operation release = {};
         release.sync = {timeline, timelineValue + 1};
         pyrowave_result pr = pyrowave_decoder_decode_gpu_buffer(decoder, &acquire, &release, &buffers);

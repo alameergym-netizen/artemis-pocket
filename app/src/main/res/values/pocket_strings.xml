@@ -1948,7 +1948,7 @@
     <string name="pocket_romm_forget">Forget the server</string>
     <string name="pocket_romm_server">RomM server</string>
     <string name="pocket_romm_server_help">Its address, as you open it in a browser (http://192.168.1.10:8080 or https://romm.example.com)</string>
-    <string name="pocket_romm_bad_server">That isn't a server address</string>
+    <string name="pocket_romm_bad_server">That isn\'t a server address</string>
     <string name="pocket_romm_user">RomM user</string>
     <string name="pocket_romm_user_help">The user you sign in to RomM with (leave empty if it needs none)</string>
     <string name="pocket_romm_pass">Password</string>
@@ -1970,10 +1970,10 @@
     <string name="pocket_romm_multi">Several files: RomM sends them as one zip</string>
     <string name="pocket_romm_download">Download to the handheld</string>
     <string name="pocket_romm_downloading">Downloading %1$s (see the notifications)</string>
-    <string name="pocket_romm_dl_failed">%1$s didn't download</string>
+    <string name="pocket_romm_dl_failed">%1$s didn\'t download</string>
     <string name="pocket_romm_dl_done">%1$s is in %2$s</string>
     <string name="pocket_romm_dl_in_downloads">%1$s is in Downloads/PocketNexus RomM</string>
     <string name="pocket_romm_refused">RomM refused the user or password</string>
-    <string name="pocket_romm_unreachable">Can't reach the RomM server</string>
+    <string name="pocket_romm_unreachable">Can\'t reach the RomM server</string>
     <string name="pocket_romm_odd">RomM answered something unexpected (%1$d)</string>
 </resources>

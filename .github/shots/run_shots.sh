@@ -241,6 +241,16 @@ if scene theme_studio; then
   key KEYCODE_DPAD_DOWN dpad 1.5; shot 35_theme_studio_next
   key KEYCODE_BUTTON_R1 gamepad 2; shot 35_theme_studio_library
 fi
+if scene buttons_rules; then
+  key KEYCODE_BUTTON_START gamepad 3
+  for i in 1 2 3 4; do key KEYCODE_BUTTON_R1 gamepad 1.2; done
+  sleep 1; shot 36_settings_buttons
+  key KEYCODE_DPAD_DOWN dpad 0.6
+  for i in $(seq 1 11); do key KEYCODE_DPAD_DOWN dpad 0.5; done
+  shot 36_settings_buttons_rules_row
+  key KEYCODE_BUTTON_A gamepad 4; shot 36_app_rules
+  key KEYCODE_BUTTON_A gamepad 2; shot 36_app_rules_page
+fi
 if scene cloud_bx; then
   key KEYCODE_BUTTON_R1 gamepad 2
   key KEYCODE_BUTTON_R1 gamepad 3

@@ -75,6 +75,12 @@ public class ControlCenterActivity extends Activity {
     private Tile quiet;
     private Bar brightness;
     private Bar volume;
+    /** FreeBuds 7i: battery and noise control (only when they're paired). */
+    private Choice buds;
+    private com.limelight.pocket.device.headphones.BudsControl budsControl;
+    /** The mode picked with left / right, sent once the picking stops (-1: none pending). */
+    private int budsPending = -1;
+    private int budsTicks;
 
     public static void open(Context c) {
         try {
@@ -110,6 +116,9 @@ public class ControlCenterActivity extends Activity {
         refresh();
         registerReceiver(battery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
         main.post(tick);
+        if (budsControl != null) {
+            budsControl.read();
+        }
     }
 
     @Override
@@ -120,6 +129,23 @@ public class ControlCenterActivity extends Activity {
         } catch (RuntimeException ignored) {
         }
         main.removeCallbacks(tick);
+        // (A change being picked is still sent; the permission prompt pauses the panel too)
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (budsControl != null) {
+            budsControl.stop();
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == com.limelight.pocket.device.headphones.BudsControl.REQUEST_CODE && budsControl != null) {
+            budsControl.read();
+        }
     }
 
     private final Runnable tick = new Runnable() {
@@ -129,6 +155,10 @@ public class ControlCenterActivity extends Activity {
                 clock.setText(DateFormat.getTimeFormat(ControlCenterActivity.this).format(new Date()));
             }
             refresh();
+            // The buds again every half minute (their battery), while the panel is open
+            if (budsControl != null && ++budsTicks % 15 == 0 && budsPending < 0) {
+                budsControl.read();
+            }
             main.postDelayed(this, 2000);
         }
     };
@@ -152,7 +182,8 @@ public class ControlCenterActivity extends Activity {
         panel.setElevation(dp(24));
         // A floating card at the top right, as Apple TV's Control Center (its height: what it holds)
         float screenDp = getResources().getDisplayMetrics().heightPixels / d;
-        int tileH = dp(Math.max(72f, Math.min(96f, (screenDp - 262f) / 2f)));
+        boolean hasBuds = com.limelight.pocket.device.headphones.BudsControl.present(this);
+        int tileH = dp(Math.max(hasBuds ? 64f : 72f, Math.min(96f, (screenDp - (hasBuds ? 322f : 262f)) / 2f)));
         FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(Math.min(dp(440),
                 Math.round(getResources().getDisplayMetrics().widthPixels * 0.5f)),
                 ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.END | Gravity.TOP);
@@ -227,6 +258,18 @@ public class ControlCenterActivity extends Activity {
         brightness.stepper = this::stepBrightness;
         volume.stepper = this::stepVolume;
 
+        // FreeBuds 7i: each bud's and the case's battery; left / right picks the noise mode
+        if (hasBuds) {
+            buds = new Choice(this, "HEADPHONES");
+            LinearLayout.LayoutParams hp = matchWrap();
+            hp.topMargin = dp(8);
+            panel.addView(buds, hp);
+            budsControl = new com.limelight.pocket.device.headphones.BudsControl(this, this::showBuds);
+            buds.stepper = this::stepBuds;
+            buds.setOnClickListener(v -> pressBuds());
+            showBuds();
+        }
+
         TextView tagline = text(getString(R.string.pocket_nc_tagline), 9.5f, 0x59FFFFFF, PocketFonts.medium());
         tagline.setGravity(Gravity.CENTER_HORIZONTAL);
         LinearLayout.LayoutParams tg = matchWrap();
@@ -251,7 +294,8 @@ public class ControlCenterActivity extends Activity {
         // With the controller the focus starts on the first tile (also when the screen was
         // last touched: in touch mode a plain request would be refused)
         root.post(() -> {
-            if (getCurrentFocus() == null || !(getCurrentFocus() instanceof Tile || getCurrentFocus() instanceof Bar)) {
+            if (getCurrentFocus() == null || !(getCurrentFocus() instanceof Tile || getCurrentFocus() instanceof Bar
+                    || getCurrentFocus() instanceof Choice)) {
                 first.requestFocusFromTouch();
             }
         });
@@ -434,6 +478,84 @@ public class ControlCenterActivity extends Activity {
 
     // ---- Now ------------------------------------------------------------------------------------
 
+    // ---- FreeBuds 7i ------------------------------------------------------------------------------
+
+    private void showBuds() {
+        if (buds == null || budsControl == null) {
+            return;
+        }
+        buds.setTitle(budsControl.title());
+        buds.setSub(budsControl.detail());
+        if (budsPending >= 0) {
+            buds.setValue("\u25C0 " + com.limelight.pocket.device.headphones.BudsControl.label(this,
+                    com.limelight.pocket.device.headphones.BudsControl.MODES[budsPending]) + " \u25B6");
+        }
+        else if (!com.limelight.pocket.device.headphones.BudsControl.permitted(this)) {
+            buds.setValue(getString(R.string.pocket_buds_allow_short));
+        }
+        else {
+            buds.setValue(budsControl.busy() ? "\u2026" : budsControl.modeLabel());
+        }
+    }
+
+    /** Left / right: the next noise mode (sent a moment after the last press). */
+    private String stepBuds(int direction) {
+        if (budsControl == null || !budsControl.connected()
+                || !com.limelight.pocket.device.headphones.BudsControl.permitted(this)) {
+            return null;
+        }
+        int n = com.limelight.pocket.device.headphones.BudsControl.MODES.length;
+        int from = budsPending >= 0 ? budsPending : Math.max(0, budsControl.modeIndex());
+        budsPending = (from + direction + n) % n;
+        main.removeCallbacks(sendBuds);
+        main.postDelayed(sendBuds, 900);
+        showBuds();
+        return null;
+    }
+
+    private final Runnable sendBuds = new Runnable() {
+        @Override
+        public void run() {
+            if (budsPending < 0 || budsControl == null) {
+                return;
+            }
+            if (budsControl.busy()) {
+                main.postDelayed(this, 400);
+                return;
+            }
+            int pick = budsPending;
+            budsPending = -1;
+            budsControl.set(com.limelight.pocket.device.headphones.BudsControl.MODES[pick]);
+        }
+    };
+
+    /** A: the permission if it's missing, the choice now if one's pending, else read them again. */
+    private void pressBuds() {
+        if (budsControl == null) {
+            return;
+        }
+        if (!com.limelight.pocket.device.headphones.BudsControl.permitted(this)) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                requestPermissions(new String[]{android.Manifest.permission.BLUETOOTH_CONNECT},
+                        com.limelight.pocket.device.headphones.BudsControl.REQUEST_CODE);
+            }
+            return;
+        }
+        if (budsPending >= 0) {
+            main.removeCallbacks(sendBuds);
+            sendBuds.run();
+            return;
+        }
+        if (!budsControl.connected() && !budsControl.busy()) {
+            budsControl.read();
+            if (!budsControl.connected()) {
+                openSystem(Settings.ACTION_BLUETOOTH_SETTINGS);
+            }
+            return;
+        }
+        budsControl.read();
+    }
+
     private void refresh() {
         if (wifi == null) {
             return;
@@ -498,7 +620,7 @@ public class ControlCenterActivity extends Activity {
         int code = e.getKeyCode();
         boolean down = e.getAction() == KeyEvent.ACTION_DOWN;
         View focus = getCurrentFocus();
-        if (down && first != null && !(focus instanceof Tile) && !(focus instanceof Bar)
+        if (down && first != null && !(focus instanceof Tile) && !(focus instanceof Bar) && !(focus instanceof Choice)
                 && code != KeyEvent.KEYCODE_BUTTON_B && code != KeyEvent.KEYCODE_BACK
                 && code != KeyEvent.KEYCODE_BUTTON_MODE && code != KeyEvent.KEYCODE_ESCAPE) {
             // Nothing of the panel has the focus yet: the first key puts it on the first tile
@@ -536,6 +658,12 @@ public class ControlCenterActivity extends Activity {
                 if (f instanceof Bar) {
                     if (down) {
                         ((Bar) f).step(code == KeyEvent.KEYCODE_DPAD_RIGHT ? 1 : -1);
+                    }
+                    return true;
+                }
+                if (f instanceof Choice) {
+                    if (down) {
+                        ((Choice) f).step(code == KeyEvent.KEYCODE_DPAD_RIGHT ? 1 : -1);
                     }
                     return true;
                 }
@@ -693,6 +821,106 @@ public class ControlCenterActivity extends Activity {
             icon.setImageDrawable(PocketIcons.drawable(iconName, Math.round(22 * d), ink));
             label.setTextColor(ink);
             state.setTextColor(focused ? 0x99111114 : 0x8CFFFFFF);
+        }
+    }
+
+    /**
+     * A row with a value picked with left / right (the headphones' noise mode): its icon, a name
+     * and a line under it, and the value at the end.
+     */
+    private static final class Choice extends LinearLayout {
+        private final GradientDrawable bg = new GradientDrawable();
+        private final ImageView icon;
+        private final String iconName;
+        private final TextView title;
+        private final TextView sub;
+        private final TextView value;
+        private final float d;
+        Bar.Stepper stepper;
+
+        Choice(Context c, String iconName) {
+            super(c);
+            this.iconName = iconName;
+            d = c.getResources().getDisplayMetrics().density;
+            setOrientation(HORIZONTAL);
+            setGravity(Gravity.CENTER_VERTICAL);
+            int p = Math.round(12 * d);
+            setPadding(p, Math.round(9 * d), Math.round(14 * d), Math.round(9 * d));
+            bg.setCornerRadius(16 * d);
+            bg.setColor(0x1FFFFFFF);
+            setBackground(bg);
+            setFocusable(true);
+            setClickable(true);
+            if (Build.VERSION.SDK_INT >= 26) {
+                setDefaultFocusHighlightEnabled(false);
+            }
+            icon = new ImageView(c);
+            addView(icon, new LayoutParams(Math.round(20 * d), Math.round(20 * d)));
+            LinearLayout texts = new LinearLayout(c);
+            texts.setOrientation(VERTICAL);
+            title = new TextView(c);
+            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+            title.setTypeface(PocketFonts.semibold());
+            title.setSingleLine(true);
+            title.setEllipsize(TextUtils.TruncateAt.END);
+            title.setIncludeFontPadding(false);
+            texts.addView(title);
+            sub = new TextView(c);
+            sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f);
+            sub.setTypeface(PocketFonts.medium());
+            sub.setSingleLine(true);
+            sub.setEllipsize(TextUtils.TruncateAt.END);
+            sub.setIncludeFontPadding(false);
+            LayoutParams sl = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            sl.topMargin = Math.round(3 * d);
+            texts.addView(sub, sl);
+            LayoutParams tl = new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            tl.setMarginStart(Math.round(10 * d));
+            addView(texts, tl);
+            value = new TextView(c);
+            value.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+            value.setTypeface(PocketFonts.semibold());
+            value.setSingleLine(true);
+            LayoutParams vl = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            vl.setMarginStart(Math.round(8 * d));
+            addView(value, vl);
+            paint(false);
+            setOnFocusChangeListener((v, has) -> {
+                if (has) {
+                    PocketSounds.play(getContext(), PocketSounds.NAV);
+                    PocketUi.haptic(getContext(), PocketUi.HAPTIC_TICK);
+                }
+                paint(has);
+                focusLook(this, bg, has, false, d);
+            });
+        }
+
+        void setTitle(String s) {
+            title.setText(s);
+        }
+
+        void setSub(String s) {
+            sub.setText(s);
+        }
+
+        void setValue(String s) {
+            value.setText(s);
+        }
+
+        void step(int direction) {
+            if (stepper != null) {
+                stepper.step(direction);
+                PocketUi.haptic(getContext(), PocketUi.HAPTIC_TICK);
+                PocketSounds.play(getContext(), PocketSounds.NAV);
+            }
+        }
+
+        private void paint(boolean focused) {
+            int ink = focused ? INK : 0xFFFFFFFF;
+            icon.setImageDrawable(PocketIcons.drawable(iconName, Math.round(18 * d), ink));
+            title.setTextColor(ink);
+            value.setTextColor(ink);
+            sub.setTextColor(focused ? 0x99111114 : 0x8CFFFFFF);
         }
     }
 

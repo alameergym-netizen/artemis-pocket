@@ -285,6 +285,11 @@ public final class PocketIcons {
                 circle(c, p, 6.6f, 17.2f, 2.6f, true);
                 circle(c, p, 16.6f, 15.2f, 2.6f, true);
                 break;
+            case "HEADPHONES":
+                arc(c, p, 12f, 13f, 8f, 180f, 180f);
+                rect(c, p, 3.5f, 13f, 7.5f, 20f, 1.6f, false);
+                rect(c, p, 16.5f, 13f, 20.5f, 20f, 1.6f, false);
+                break;
             case "FOLDER":
                 poly(c, p, true, false, new float[]{3.5f, 6.5f, 3.5f, 5f, 9.5f, 5f, 11.5f, 7f, 20.5f, 7f, 20.5f, 19f, 3.5f, 19f});
                 c.drawLine(3.5f, 10f, 20.5f, 10f, stroke(p));
@@ -450,6 +455,7 @@ public final class PocketIcons {
             case "NEXT":
             case "PREV":
             case "PAUSE":
+            case "HEADPHONES":
                 return true;
             default:
                 return false;

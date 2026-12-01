@@ -1918,4 +1918,24 @@
     <string name="pocket_gba_rules_count">%1$d apps</string>
     <string name="pocket_gba_rules_set">With rules</string>
     <string name="pocket_gba_rules_all">All apps</string>
+    <string name="pocket_buds_title">FreeBuds 7i</string>
+    <string name="pocket_buds_reading">Reading…</string>
+    <string name="pocket_buds_setting">Changing…</string>
+    <string name="pocket_buds_not_connected">Not connected</string>
+    <string name="pocket_buds_unavailable">Can\'t reach them</string>
+    <string name="pocket_buds_partial">Only part of it read</string>
+    <string name="pocket_buds_not_7i">Not confirmed as FreeBuds 7i</string>
+    <string name="pocket_buds_allow">Allow Nearby devices to read them (press A)</string>
+    <string name="pocket_buds_allow_short">Allow</string>
+    <string name="pocket_buds_not_taken">The buds didn\'t confirm it</string>
+    <string name="pocket_buds_timeout">They took too long</string>
+    <string name="pocket_buds_press_to_read">Press A to read them</string>
+    <string name="pocket_buds_case">Case</string>
+    <string name="pocket_buds_anc">Noise cancelling</string>
+    <string name="pocket_buds_mode_off">ANC off</string>
+    <string name="pocket_buds_mode_awareness">Awareness</string>
+    <string name="pocket_buds_mode_adaptive">ANC adaptive</string>
+    <string name="pocket_buds_mode_light">ANC light</string>
+    <string name="pocket_buds_mode_balanced">ANC balanced</string>
+    <string name="pocket_buds_mode_deep">ANC deep</string>
 </resources>

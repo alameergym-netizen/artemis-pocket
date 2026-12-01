@@ -245,8 +245,8 @@ if scene buttons_rules; then
   key KEYCODE_BUTTON_START gamepad 3
   for i in 1 2 3 4; do key KEYCODE_BUTTON_R1 gamepad 1.2; done
   sleep 1; shot 36_settings_buttons
-  key KEYCODE_DPAD_DOWN dpad 0.6
-  for i in $(seq 1 11); do key KEYCODE_DPAD_DOWN dpad 0.5; done
+  key KEYCODE_DPAD_RIGHT dpad 0.8
+  for i in $(seq 1 12); do key KEYCODE_DPAD_DOWN dpad 0.5; done
   shot 36_settings_buttons_rules_row
   key KEYCODE_BUTTON_A gamepad 4; shot 36_app_rules
   key KEYCODE_BUTTON_A gamepad 2; shot 36_app_rules_page

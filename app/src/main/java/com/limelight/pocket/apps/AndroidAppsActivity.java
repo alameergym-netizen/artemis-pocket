@@ -887,6 +887,7 @@ public class AndroidAppsActivity extends ConsoleActivity implements CarouselAdap
         }));
         items.add(com.limelight.pocket.home.HomePins.item(this, new com.limelight.pocket.home.HomeItem(
                 com.limelight.pocket.home.HomeItem.ANDROID, e.label, e.packageName, "", "", 0)));
+        items.add(com.limelight.pocket.global.AppButtonsPanel.item(this, e.packageName, e.label));
         items.add(StreamMenuView.Item.action(getString(R.string.pocket_art_change), () -> {
             hideConsolePanel();
             ArtPickerActivity.open(this, AndroidLibrary.UUID, e.id(), e.label);

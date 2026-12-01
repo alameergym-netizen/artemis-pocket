@@ -280,7 +280,7 @@ public class GlobalMenuActivity extends Activity {
         String[] icons = new String[slots.length];
         String[] labels = new String[slots.length];
         for (int i = 0; i < slots.length; i++) {
-            slots[i] = GlobalButtons.radial(this, i);
+            slots[i] = GlobalButtons.radial(this, front, i);
             boolean none = slots[i] == GlobalButtons.Action.NONE || slots[i] == GlobalButtons.Action.PASS;
             icons[i] = GlobalButtons.icon(slots[i]);
             labels[i] = none ? "" : getString(slots[i].label);

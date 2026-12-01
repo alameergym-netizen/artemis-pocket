@@ -56,7 +56,7 @@ public final class GlobalButtonEngine {
                 return;
             }
             held = true;
-            perform(down, downKey, GlobalButtons.get(service, down, GlobalButtons.HOLD));
+            perform(down, downKey, GlobalButtons.get(service, front, down, GlobalButtons.HOLD));
         }
     };
 
@@ -66,7 +66,7 @@ public final class GlobalButtonEngine {
             int button = pendingTap;
             pendingTap = -1;
             if (button >= 0) {
-                perform(button, pendingKey, GlobalButtons.get(service, button, GlobalButtons.TAP));
+                perform(button, pendingKey, GlobalButtons.get(service, front, button, GlobalButtons.TAP));
             }
         }
     };
@@ -137,22 +137,36 @@ public final class GlobalButtonEngine {
         return front != null && front.equals(service.getPackageName());
     }
 
-    private static int buttonOf(int keyCode) {
-        switch (keyCode) {
-            case KeyEvent.KEYCODE_BACK:
+    /**
+     * Back or Guide: the keys picked in Settings (Buttons, "Which button is Back / Home"), else
+     * Android's Back, and Home or the controller's Guide / Mode.
+     */
+    private int buttonOf(KeyEvent event) {
+        String back = com.limelight.pocket.PocketPrefs.getBackKey(service);
+        if (com.limelight.pocket.PocketPrefs.KEY_AUTO.equals(back)) {
+            if (event.getKeyCode() == KeyEvent.KEYCODE_BACK) {
                 return GlobalButtons.BACK;
-            case KeyEvent.KEYCODE_BUTTON_MODE:
-            case KeyEvent.KEYCODE_HOME:
-                return GlobalButtons.GUIDE;
-            default:
-                return -1;
+            }
         }
+        else if (com.limelight.pocket.PocketPrefs.matchesHotkey(back, event)) {
+            return GlobalButtons.BACK;
+        }
+        String home = com.limelight.pocket.PocketPrefs.getHomeKey(service);
+        if (com.limelight.pocket.PocketPrefs.KEY_AUTO.equals(home)) {
+            if (event.getKeyCode() == KeyEvent.KEYCODE_BUTTON_MODE || event.getKeyCode() == KeyEvent.KEYCODE_HOME) {
+                return GlobalButtons.GUIDE;
+            }
+        }
+        else if (com.limelight.pocket.PocketPrefs.matchesHotkey(home, event)) {
+            return GlobalButtons.GUIDE;
+        }
+        return -1;
     }
 
     /** True when this button does something of ours (else it's left to the game entirely). */
     private boolean handles(int button) {
         for (int g = 0; g < GlobalButtons.GESTURE_COUNT; g++) {
-            GlobalButtons.Action a = GlobalButtons.get(service, button, g);
+            GlobalButtons.Action a = GlobalButtons.get(service, front, button, g);
             if (a != GlobalButtons.Action.PASS && a != GlobalButtons.Action.NONE) {
                 return true;
             }
@@ -165,8 +179,12 @@ public final class GlobalButtonEngine {
         if (GlobalMenuActivity.isOpen()) {
             return keyWhileOpen(event);
         }
+        // An app that keeps its buttons (set in its options): it gets every press, untouched
+        if (!ourAppInFront() && !GlobalButtons.appOn(service, front)) {
+            return false;
+        }
         // A message on screen: Guide answers it (as the PS button opens a PS5's)
-        if (buttonOf(event.getKeyCode()) == GlobalButtons.GUIDE
+        if (buttonOf(event) == GlobalButtons.GUIDE
                 && (bannerDown || MessageBanner.canAnswer())) {
             if (event.getAction() == KeyEvent.ACTION_DOWN) {
                 if (event.getRepeatCount() == 0) {
@@ -183,14 +201,14 @@ public final class GlobalButtonEngine {
         if (!GlobalButtons.enabled(service)) {
             return false;
         }
-        int button = buttonOf(event.getKeyCode());
+        int button = buttonOf(event);
         if (button < 0 || !handles(button)) {
             return false;
         }
         if (ourAppInFront()) {
             // Pocket Nexus's own screens keep Back; Guide works the same as over a game (its
             // radial menu and Quick Resume, to switch while docked), unless M1 / M2 is set to it
-            if (button != GlobalButtons.GUIDE || event.getKeyCode() != KeyEvent.KEYCODE_BUTTON_MODE
+            if (button != GlobalButtons.GUIDE || event.getKeyCode() == KeyEvent.KEYCODE_HOME
                     || com.limelight.pocket.PocketPrefs.matchesHotkey(com.limelight.pocket.PocketPrefs.getMenuHotkey(service), event)
                     || com.limelight.pocket.PocketPrefs.matchesHotkey(com.limelight.pocket.PocketPrefs.getM2Hotkey(service), event)
                     || (com.limelight.Game.instance != null && com.limelight.Game.instance.hasWindowFocus())) {
@@ -205,7 +223,7 @@ public final class GlobalButtonEngine {
             downKey = event.getKeyCode();
             held = false;
             main.removeCallbacks(holdFired);
-            GlobalButtons.Action hold = GlobalButtons.get(service, button, GlobalButtons.HOLD);
+            GlobalButtons.Action hold = GlobalButtons.get(service, front, button, GlobalButtons.HOLD);
             if (hold != GlobalButtons.Action.NONE) {
                 main.postDelayed(holdFired, HOLD_MS);
             }
@@ -220,7 +238,7 @@ public final class GlobalButtonEngine {
             return true;
         }
         long now = SystemClock.uptimeMillis();
-        GlobalButtons.Action twice = GlobalButtons.get(service, button, GlobalButtons.DOUBLE);
+        GlobalButtons.Action twice = GlobalButtons.get(service, front, button, GlobalButtons.DOUBLE);
         if (twice != GlobalButtons.Action.NONE && twice != GlobalButtons.Action.PASS) {
             if (pendingTap == button && now - lastUp <= GlobalButtons.doubleMs(service)) {
                 main.removeCallbacks(tapFired);
@@ -240,7 +258,7 @@ public final class GlobalButtonEngine {
             }
             return true;
         }
-        perform(button, event.getKeyCode(), GlobalButtons.get(service, button, GlobalButtons.TAP));
+        perform(button, event.getKeyCode(), GlobalButtons.get(service, front, button, GlobalButtons.TAP));
         return true;
     }
 
@@ -249,8 +267,8 @@ public final class GlobalButtonEngine {
      * open) or closes it (pressed again); everything else goes to the menu, none to the game.
      */
     private boolean keyWhileOpen(KeyEvent event) {
-        int button = buttonOf(event.getKeyCode());
-        if (button < 0 || event.getKeyCode() == KeyEvent.KEYCODE_BACK && down < 0) {
+        int button = buttonOf(event);
+        if (button < 0 || button == GlobalButtons.BACK && down < 0) {
             return false; // the menu's own (Back closes it there)
         }
         if (event.getAction() == KeyEvent.ACTION_DOWN) {

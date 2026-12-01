@@ -100,8 +100,8 @@ public final class GlobalButtons {
     private static final String[] GESTURE_KEYS = {"tap", "double", "hold"};
 
     private static final Action[][] DEFAULTS = {
-            // Back: goes back; twice: Quick Switch (the app before); held: the radial menu
-            {Action.PASS, Action.QUICK_SWITCH, Action.RADIAL},
+            // Back: goes back; twice: Quick Switch (the app before); held: Nexus Control
+            {Action.PASS, Action.QUICK_SWITCH, Action.CONTROL},
             // Guide: Pocket Nexus's Home; twice: Quick Resume; held: the radial menu
             {Action.HOME, Action.QUICK_RESUME, Action.RADIAL},
     };
@@ -113,7 +113,7 @@ public final class GlobalButtons {
             Action.PLAY_PAUSE,
             Action.NOTIFICATIONS,
             Action.RECENTS,
-            Action.QUICK_SETTINGS,
+            Action.CONTROL,
             Action.LAST_GAME,
     };
 
@@ -149,6 +149,151 @@ public final class GlobalButtons {
 
     public static void setRadial(Context c, int slot, Action a) {
         PocketPrefs.prefs(c).edit().putString("pocket_gb_radial_" + slot, a.id).apply();
+    }
+
+    // ---- Each app its own (a game that uses Back or Guide itself: DroidDeck...) ------------
+
+    private static final String KEY_APPS = "pocket_gb_apps";
+
+    private static String appKey(String pkg) {
+        return "pocket_gb_app_" + pkg + "_";
+    }
+
+    /** The buttons do Pocket Nexus's things while this app is in front (else it gets them all). */
+    public static boolean appOn(Context c, String pkg) {
+        return pkg == null || PocketPrefs.prefs(c).getBoolean(appKey(pkg) + "on", true);
+    }
+
+    public static void setAppOn(Context c, String pkg, boolean on) {
+        remember(c, pkg);
+        PocketPrefs.prefs(c).edit().putBoolean(appKey(pkg) + "on", on).apply();
+    }
+
+    /** This app's own action for the gesture (null: as everywhere). */
+    public static Action appOverride(Context c, String pkg, int button, int gesture) {
+        if (pkg == null) {
+            return null;
+        }
+        return Action.of(PocketPrefs.prefs(c).getString(appKey(pkg) + BUTTON_KEYS[button] + "_" + GESTURE_KEYS[gesture],
+                null), null);
+    }
+
+    public static void setAppOverride(Context c, String pkg, int button, int gesture, Action a) {
+        remember(c, pkg);
+        String k = appKey(pkg) + BUTTON_KEYS[button] + "_" + GESTURE_KEYS[gesture];
+        if (a == null) {
+            PocketPrefs.prefs(c).edit().remove(k).apply();
+        }
+        else {
+            PocketPrefs.prefs(c).edit().putString(k, a.id).apply();
+        }
+    }
+
+    /** What the gesture does while pkg is in front (its own, else as everywhere). */
+    public static Action get(Context c, String pkg, int button, int gesture) {
+        Action own = appOverride(c, pkg, button, gesture);
+        return own != null ? own : get(c, button, gesture);
+    }
+
+    public static Action appRadialOverride(Context c, String pkg, int slot) {
+        if (pkg == null) {
+            return null;
+        }
+        return Action.of(PocketPrefs.prefs(c).getString(appKey(pkg) + "radial_" + slot, null), null);
+    }
+
+    public static void setAppRadial(Context c, String pkg, int slot, Action a) {
+        remember(c, pkg);
+        String k = appKey(pkg) + "radial_" + slot;
+        if (a == null) {
+            PocketPrefs.prefs(c).edit().remove(k).apply();
+        }
+        else {
+            PocketPrefs.prefs(c).edit().putString(k, a.id).apply();
+        }
+    }
+
+    /** A slice of the ring opened over pkg (its own, else as everywhere). */
+    public static Action radial(Context c, String pkg, int slot) {
+        Action own = appRadialOverride(c, pkg, slot);
+        return own != null ? own : radial(c, slot);
+    }
+
+    /** How many things this app has of its own (0: all as everywhere). */
+    public static int appChanges(Context c, String pkg) {
+        int n = 0;
+        for (int b = 0; b < BUTTON_COUNT; b++) {
+            for (int g = 0; g < GESTURE_COUNT; g++) {
+                n += appOverride(c, pkg, b, g) != null ? 1 : 0;
+            }
+        }
+        for (int i = 0; i < RADIAL_SLOTS; i++) {
+            n += appRadialOverride(c, pkg, i) != null ? 1 : 0;
+        }
+        return n;
+    }
+
+    /** "Off here", "3 changes" or "As everywhere". */
+    public static String appSummary(Context c, String pkg) {
+        if (!appOn(c, pkg)) {
+            return c.getString(R.string.pocket_gba_off_here);
+        }
+        int n = appChanges(c, pkg);
+        return n == 0 ? c.getString(R.string.pocket_gba_as_everywhere) : c.getString(R.string.pocket_gba_changes, n);
+    }
+
+    /** Back to as everywhere. */
+    public static void resetApp(Context c, String pkg) {
+        android.content.SharedPreferences.Editor e = PocketPrefs.prefs(c).edit();
+        String prefix = appKey(pkg);
+        for (String k : PocketPrefs.prefs(c).getAll().keySet()) {
+            if (k.startsWith(prefix)) {
+                e.remove(k);
+            }
+        }
+        java.util.Set<String> apps = new java.util.HashSet<>(PocketPrefs.prefs(c).getStringSet(KEY_APPS,
+                java.util.Collections.<String>emptySet()));
+        apps.remove(pkg);
+        e.putStringSet(KEY_APPS, apps).apply();
+    }
+
+    /** The apps given rules of their own. */
+    public static java.util.Set<String> apps(Context c) {
+        return new java.util.HashSet<>(PocketPrefs.prefs(c).getStringSet(KEY_APPS, java.util.Collections.<String>emptySet()));
+    }
+
+    private static void remember(Context c, String pkg) {
+        java.util.Set<String> apps = apps(c);
+        if (apps.add(pkg)) {
+            PocketPrefs.prefs(c).edit().putStringSet(KEY_APPS, apps).apply();
+        }
+    }
+
+    /** Which gesture opens Nexus Control (button * GESTURE_COUNT + gesture; -1: none). */
+    public static int controlGesture(Context c) {
+        for (int b = 0; b < BUTTON_COUNT; b++) {
+            for (int g = 0; g < GESTURE_COUNT; g++) {
+                if (get(c, b, g) == Action.CONTROL) {
+                    return b * GESTURE_COUNT + g;
+                }
+            }
+        }
+        return -1;
+    }
+
+    /** Nexus Control on that gesture (-1: on none); the one it was on goes back to its usual. */
+    public static void setControlGesture(Context c, int which) {
+        for (int b = 0; b < BUTTON_COUNT; b++) {
+            for (int g = 0; g < GESTURE_COUNT; g++) {
+                int here = b * GESTURE_COUNT + g;
+                if (here == which) {
+                    set(c, b, g, Action.CONTROL);
+                }
+                else if (get(c, b, g) == Action.CONTROL) {
+                    set(c, b, g, DEFAULTS[b][g] == Action.CONTROL ? (g == HOLD ? Action.RADIAL : Action.NONE) : DEFAULTS[b][g]);
+                }
+            }
+        }
     }
 
     public static int buttonLabel(int button) {

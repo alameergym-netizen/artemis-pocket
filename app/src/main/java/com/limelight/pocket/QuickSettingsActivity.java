@@ -691,18 +691,23 @@ public class QuickSettingsActivity extends ConsoleActivity {
     // ---- Buttons ------------------------------------------------------------------------
 
     private void buildButtonsTab() {
+        // Which physical keys are Back and Home: for the stream, Pocket Nexus and every game
+        addHeader(R.string.pocket_header_which_keys);
+        addAction(getString(R.string.pocket_set_which_back), getString(R.string.pocket_set_which_sub_all),
+                () -> PocketPrefs.describeButtonKey(this, PocketPrefs.getBackKey(this), R.string.pocket_key_auto_back),
+                () -> startCapture(CAPTURE_BACK));
+        addAction(getString(R.string.pocket_set_which_home), getString(R.string.pocket_set_which_sub_all),
+                () -> PocketPrefs.describeButtonKey(this, PocketPrefs.getHomeKey(this), R.string.pocket_key_auto_home),
+                () -> startCapture(CAPTURE_HOME));
+        addAction(getString(R.string.pocket_set_button_test), getString(R.string.pocket_set_button_test_sub), null,
+                () -> startActivity(new Intent(this, ButtonTestActivity.class)));
+
         buildEverywhereButtons();
 
         addHeader(R.string.pocket_header_back);
-        addAction(getString(R.string.pocket_set_which_back), getString(R.string.pocket_set_which_sub),
-                () -> PocketPrefs.describeButtonKey(this, PocketPrefs.getBackKey(this), R.string.pocket_key_auto_back),
-                () -> startCapture(CAPTURE_BACK));
         addGestureRows(ButtonActions.BUTTON_BACK);
 
         addHeader(R.string.pocket_header_home);
-        addAction(getString(R.string.pocket_set_which_home), getString(R.string.pocket_set_which_sub),
-                () -> PocketPrefs.describeButtonKey(this, PocketPrefs.getHomeKey(this), R.string.pocket_key_auto_home),
-                () -> startCapture(CAPTURE_HOME));
         addAction(getString(R.string.pocket_set_home_service), getString(R.string.pocket_set_home_service_sub),
                 () -> getString(isAccessibilityServiceEnabled(this) ? R.string.pocket_service_on : R.string.pocket_service_off),
                 this::showAccessibilityPrompt);
@@ -756,8 +761,6 @@ public class QuickSettingsActivity extends ConsoleActivity {
         addToggle(getString(R.string.pocket_set_feedback), getString(R.string.pocket_set_feedback_sub),
                 () -> PocketPrefs.actionFeedback(this),
                 value -> prefs().edit().putBoolean(PocketPrefs.KEY_ACTION_FEEDBACK, value).apply());
-        addAction(getString(R.string.pocket_set_button_test), getString(R.string.pocket_set_button_test_sub), null,
-                () -> startActivity(new Intent(this, ButtonTestActivity.class)));
         addAction(getString(R.string.pocket_set_buttons_reset), null, null, () -> {
             SharedPreferences.Editor e = prefs().edit();
             for (String key : prefs().getAll().keySet()) {
@@ -986,6 +989,32 @@ public class QuickSettingsActivity extends ConsoleActivity {
                                 a -> com.limelight.pocket.global.GlobalButtons.set(this, button, gesture, a)));
             }
         }
+        // Nexus Control: which press opens it over any game
+        final int combos = com.limelight.pocket.global.GlobalButtons.BUTTON_COUNT
+                * com.limelight.pocket.global.GlobalButtons.GESTURE_COUNT;
+        String[] controlLabels = new String[combos + 1];
+        controlLabels[0] = getString(R.string.pocket_act_none);
+        for (int b = 0; b < com.limelight.pocket.global.GlobalButtons.BUTTON_COUNT; b++) {
+            for (int g = 0; g < com.limelight.pocket.global.GlobalButtons.GESTURE_COUNT; g++) {
+                controlLabels[1 + b * com.limelight.pocket.global.GlobalButtons.GESTURE_COUNT + g] =
+                        getString(com.limelight.pocket.global.GlobalButtons.buttonLabel(b)) + " · "
+                                + getString(com.limelight.pocket.global.GlobalButtons.gestureLabel(g));
+            }
+        }
+        addChoice(getString(R.string.pocket_gb_control_button), getString(R.string.pocket_gb_control_button_sub),
+                controlLabels,
+                () -> com.limelight.pocket.global.GlobalButtons.controlGesture(this) + 1,
+                index -> {
+                    com.limelight.pocket.global.GlobalButtons.setControlGesture(this, index - 1);
+                    refreshRows();
+                },
+                null);
+        addAction(getString(R.string.pocket_gba_rules), getString(R.string.pocket_gba_rules_sub),
+                () -> {
+                    int n = com.limelight.pocket.global.GlobalButtons.apps(this).size();
+                    return n == 0 ? getString(R.string.pocket_gba_rules_none) : getString(R.string.pocket_gba_rules_count, n);
+                },
+                this::showAppRules);
         final int[] speeds = {200, 250, 300, 350, 400, 500};
         String[] speedLabels = new String[speeds.length];
         for (int i = 0; i < speeds.length; i++) {
@@ -1007,6 +1036,45 @@ public class QuickSettingsActivity extends ConsoleActivity {
         addHeader(R.string.pocket_header_everywhere_radial);
         addAction(getString(R.string.pocket_radial_edit), getString(R.string.pocket_radial_edit_everywhere_sub),
                 () -> radialSummary(true), () -> RadialEditorActivity.open(this, true));
+    }
+
+    /** Each app's own rules for the buttons: the ones set, then every app to pick from. */
+    private void showAppRules() {
+        final android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
+        final Context app = getApplicationContext();
+        new Thread(() -> {
+            final List<com.limelight.pocket.apps.AndroidLibrary.InstalledApp> all =
+                    com.limelight.pocket.apps.AndroidLibrary.installed(app);
+            java.util.Collections.sort(all, (x, y) -> String.CASE_INSENSITIVE_ORDER.compare(x.label, y.label));
+            main.post(() -> {
+                if (isFinishing()) {
+                    return;
+                }
+                java.util.Set<String> set = com.limelight.pocket.global.GlobalButtons.apps(this);
+                List<com.limelight.pocket.ui.StreamMenuView.Item> items = new ArrayList<>();
+                if (!set.isEmpty()) {
+                    items.add(com.limelight.pocket.ui.StreamMenuView.Item.header(getString(R.string.pocket_gba_rules_set)));
+                    for (String pkg : set) {
+                        String label = com.limelight.pocket.global.AppButtonsPanel.labelOf(this, pkg);
+                        items.add(appRuleItem(pkg, label));
+                    }
+                }
+                items.add(com.limelight.pocket.ui.StreamMenuView.Item.header(getString(R.string.pocket_gba_rules_all)));
+                for (com.limelight.pocket.apps.AndroidLibrary.InstalledApp a : all) {
+                    if (!set.contains(a.packageName)) {
+                        items.add(appRuleItem(a.packageName, a.label));
+                    }
+                }
+                PocketSounds.play(this, PocketSounds.OPEN);
+                showConsolePanel(getString(R.string.pocket_gba_rules), getString(R.string.pocket_gba_rules_sub), null, items);
+            });
+        }, "pocket-app-rules").start();
+    }
+
+    private com.limelight.pocket.ui.StreamMenuView.Item appRuleItem(final String pkg, final String label) {
+        return com.limelight.pocket.ui.StreamMenuView.Item.submenu(label,
+                        () -> pushConsolePage(label, com.limelight.pocket.global.AppButtonsPanel.page(this, pkg)))
+                .withValue(com.limelight.pocket.global.GlobalButtons.appSummary(this, pkg));
     }
 
     /** "6 of 8 slices": how full a ring is. */

@@ -1990,6 +1990,9 @@ public class HomeActivity extends ConsoleActivity {
             openSection(item);
         }));
         if (HomeItem.ANDROID.equals(item.kind)) {
+            items.add(com.limelight.pocket.global.AppButtonsPanel.item(this, item.a, displayName(item)));
+        }
+        if (HomeItem.ANDROID.equals(item.kind)) {
             // Off the handheld altogether (it leaves Home by itself once it's gone)
             items.add(StreamMenuView.Item.confirm(getString(R.string.pocket_apps_uninstall), () -> {
                 hideConsolePanel();

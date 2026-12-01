@@ -646,6 +646,12 @@ public class LibraryActivity extends ConsoleActivity {
                 }).withIcon("STAR"));
         items.add(StreamMenuView.Item.submenu(getString(R.string.pocket_ul_collections), () -> collections(g))
                 .withIcon("LIST"));
+        for (UniversalLibrary.Way w : g.ways) {
+            if (com.limelight.pocket.home.HomeItem.ANDROID.equals(w.item.kind)) {
+                items.add(com.limelight.pocket.global.AppButtonsPanel.item(this, w.item.a, g.title));
+                break;
+            }
+        }
         items.add(StreamMenuView.Item.action(getString(R.string.pocket_hint_details), () -> {
             hideConsolePanel();
             page(g);

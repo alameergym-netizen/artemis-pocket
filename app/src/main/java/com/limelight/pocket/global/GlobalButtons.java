@@ -58,7 +58,16 @@ public final class GlobalButtons {
         /** Answers the newest message (Discord, WhatsApp...) with the controller's keyboard. */
         REPLY("reply", R.string.pocket_gb_reply),
         /** Nexus Control: Wi-Fi, Bluetooth, sleep, brightness, volume, battery... over anything. */
-        CONTROL("control", R.string.pocket_gb_control);
+        CONTROL("control", R.string.pocket_gb_control),
+        /** RetroArch (its network commands): a state saved / loaded, the slot, speed, pause... */
+        RA_SAVE("ra_save", R.string.pocket_ra_save),
+        RA_LOAD("ra_load", R.string.pocket_ra_load),
+        RA_SLOT_NEXT("ra_slot_next", R.string.pocket_ra_slot_next),
+        RA_SLOT_PREV("ra_slot_prev", R.string.pocket_ra_slot_prev),
+        RA_FAST_FORWARD("ra_ff", R.string.pocket_ra_ff),
+        RA_PAUSE("ra_pause", R.string.pocket_ra_pause),
+        RA_MENU("ra_menu", R.string.pocket_ra_menu),
+        RA_RESET("ra_reset", R.string.pocket_ra_reset);
 
         public final String id;
         public final int label;
@@ -242,6 +251,12 @@ public final class GlobalButtons {
         return n == 0 ? c.getString(R.string.pocket_gba_as_everywhere) : c.getString(R.string.pocket_gba_changes, n);
     }
 
+    /** The ring RetroArch gets with one press: its states, slots, speed, pause, menu and reset. */
+    public static final Action[] RETROARCH_RING = {
+            Action.RA_SAVE, Action.RA_SLOT_NEXT, Action.RA_FAST_FORWARD, Action.RA_PAUSE,
+            Action.RA_LOAD, Action.RA_SLOT_PREV, Action.RA_RESET, Action.RA_MENU,
+    };
+
     /** Back to as everywhere. */
     public static void resetApp(Context c, String pkg) {
         android.content.SharedPreferences.Editor e = PocketPrefs.prefs(c).edit();
@@ -370,6 +385,22 @@ public final class GlobalButtons {
                 return "KEYBOARD";
             case NEXT_TRACK:
                 return "PLAY";
+            case RA_SAVE:
+                return "FOLDER";
+            case RA_LOAD:
+                return "RESTART";
+            case RA_SLOT_NEXT:
+                return "NEXT";
+            case RA_SLOT_PREV:
+                return "PREV";
+            case RA_FAST_FORWARD:
+                return "SPEED";
+            case RA_PAUSE:
+                return "PAUSE";
+            case RA_MENU:
+                return "LIST";
+            case RA_RESET:
+                return "DISCONNECT";
             case VOLUME_UP:
                 return "VOLUME_UP";
             case VOLUME_DOWN:

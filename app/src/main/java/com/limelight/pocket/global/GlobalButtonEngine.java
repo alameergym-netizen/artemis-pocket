@@ -378,6 +378,30 @@ public final class GlobalButtonEngine {
             case NEXT_TRACK:
                 mediaKey(c, KeyEvent.KEYCODE_MEDIA_NEXT);
                 return;
+            case RA_SAVE:
+                com.limelight.pocket.retro.RetroArchCommands.run(c, "SAVE_STATE", 0);
+                return;
+            case RA_LOAD:
+                com.limelight.pocket.retro.RetroArchCommands.run(c, "LOAD_STATE", 0);
+                return;
+            case RA_SLOT_NEXT:
+                com.limelight.pocket.retro.RetroArchCommands.run(c, "STATE_SLOT_PLUS", 0);
+                return;
+            case RA_SLOT_PREV:
+                com.limelight.pocket.retro.RetroArchCommands.run(c, "STATE_SLOT_MINUS", 0);
+                return;
+            case RA_FAST_FORWARD:
+                com.limelight.pocket.retro.RetroArchCommands.run(c, "FAST_FORWARD", 0);
+                return;
+            case RA_PAUSE:
+                com.limelight.pocket.retro.RetroArchCommands.run(c, "PAUSE_TOGGLE", 0);
+                return;
+            case RA_MENU:
+                com.limelight.pocket.retro.RetroArchCommands.run(c, "MENU_TOGGLE", 0);
+                return;
+            case RA_RESET:
+                com.limelight.pocket.retro.RetroArchCommands.run(c, "RESET", R.string.pocket_ra_reset_done);
+                return;
             case VOLUME_UP:
             case VOLUME_DOWN: {
                 AudioManager am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);

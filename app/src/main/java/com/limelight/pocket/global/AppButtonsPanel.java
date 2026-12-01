@@ -63,6 +63,15 @@ public final class AppButtonsPanel {
         }
 
         items.add(StreamMenuView.Item.header(a.getString(R.string.pocket_gba_radial)));
+        if (com.limelight.pocket.retro.RetroArchCommands.isRetroArch(pkg)) {
+            items.add(StreamMenuView.Item.action(a.getString(R.string.pocket_ra_ring), () -> {
+                for (int i = 0; i < GlobalButtons.RADIAL_SLOTS && i < GlobalButtons.RETROARCH_RING.length; i++) {
+                    GlobalButtons.setAppRadial(a, pkg, i, GlobalButtons.RETROARCH_RING[i]);
+                }
+                PocketSounds.play(a, PocketSounds.TOGGLE_ON);
+                android.widget.Toast.makeText(a, R.string.pocket_ra_ring_done, android.widget.Toast.LENGTH_LONG).show();
+            }).withIcon("GAMEPAD"));
+        }
         final GlobalButtons.Action[] slices = GlobalButtons.choices(true);
         for (int i = 0; i < GlobalButtons.RADIAL_SLOTS; i++) {
             final int slot = i;

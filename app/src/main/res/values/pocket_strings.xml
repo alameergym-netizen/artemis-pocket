@@ -1976,4 +1976,18 @@
     <string name="pocket_romm_refused">RomM refused the user or password</string>
     <string name="pocket_romm_unreachable">Can\'t reach the RomM server</string>
     <string name="pocket_romm_odd">RomM answered something unexpected (%1$d)</string>
+    <string name="pocket_ra_save">RetroArch: save state</string>
+    <string name="pocket_ra_load">RetroArch: load state</string>
+    <string name="pocket_ra_slot_next">RetroArch: next state slot</string>
+    <string name="pocket_ra_slot_prev">RetroArch: previous state slot</string>
+    <string name="pocket_ra_ff">RetroArch: fast forward</string>
+    <string name="pocket_ra_pause">RetroArch: pause</string>
+    <string name="pocket_ra_menu">RetroArch: its menu</string>
+    <string name="pocket_ra_reset">RetroArch: reset the game</string>
+    <string name="pocket_ra_reset_done">Game reset</string>
+    <string name="pocket_ra_off">RetroArch isn\'t listening: in RetroArch turn on Settings › Network › Network Commands (port 55355)</string>
+    <string name="pocket_ra_no_game">No game is running in RetroArch</string>
+    <string name="pocket_ra_failed">Couldn\'t reach RetroArch</string>
+    <string name="pocket_ra_ring">Use the RetroArch ring (save, load, slots, speed, pause, menu, reset)</string>
+    <string name="pocket_ra_ring_done">Its radial menu now has RetroArch\'s actions. In RetroArch turn on Settings › Network › Network Commands.</string>
 </resources>

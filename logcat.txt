@@ -1,0 +1,400 @@
+E/ClientCache(  434): failed to get buffer, could not retrieve buffer
+E/ClientCache(  434): failed to get buffer, invalid process token
+E/BpTransactionCompletedListener(  434): Failed to transact (-32)
+I/ActivityTaskManager(  558): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.artemispocket/com.limelight.PcView} from uid 2000
+D/CoreBackPreview(  558): Window{a8466e1 u0 Splash Screen com.artemispocket}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e0b20f4, mPriority=0}
+I/ActivityManager(  558): Start proc 8584:com.artemispocket/u0a126 for next-top-activity {com.artemispocket/com.limelight.PcView}
+V/GraphicsEnvironment( 8584): ANGLE Developer option for 'com.artemispocket' set to: 'default'
+V/GraphicsEnvironment( 8584): ANGLE GameManagerService for com.artemispocket: false
+I/ActivityTaskManager(  558): START u0 {cmp=com.artemispocket/com.limelight.pocket.home.HomeActivity} from uid 10126
+D/CoreBackPreview(  558): Window{3726d9f u0 com.artemispocket/com.limelight.PcView}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5ab2b5, mPriority=0}
+E/SQLiteLog( 8584): (14) cannot open file at line 39583 of [bcd014c473]
+E/SQLiteLog( 8584): (14) os_unix.c:39583: (2) open(/data/user/0/com.artemispocket/databases/computers.db) - 
+E/SQLiteDatabase( 8584): Failed to open database '/data/user/0/com.artemispocket/databases/computers.db'.
+E/SQLiteDatabase( 8584): android.database.sqlite.SQLiteCantOpenDatabaseException: Cannot open database '/data/user/0/com.artemispocket/databases/computers.db' with flags 0x1: File /data/user/0/com.artemispocket/databases/computers.db doesn't exist
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:262)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:205)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnectionPool.openConnectionLocked(SQLiteConnectionPool.java:512)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:210)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:202)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.openInner(SQLiteDatabase.java:1085)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.open(SQLiteDatabase.java:1065)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:956)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:903)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.LegacyDatabaseReader.migrateAllComputers(SourceFile:90)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.ComputerDatabaseManager.initializeDb(SourceFile:70)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.ComputerDatabaseManager.<init>(SourceFile:55)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.ComputerManagerService.onCreate(SourceFile:726)
+E/SQLiteDatabase( 8584): 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:4485)
+E/SQLiteDatabase( 8584): 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(Unknown Source:0)
+E/SQLiteDatabase( 8584): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2161)
+E/SQLiteDatabase( 8584): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/SQLiteDatabase( 8584): 	at android.os.Looper.loopOnce(Looper.java:201)
+E/SQLiteDatabase( 8584): 	at android.os.Looper.loop(Looper.java:288)
+E/SQLiteDatabase( 8584): 	at android.app.ActivityThread.main(ActivityThread.java:7872)
+E/SQLiteDatabase( 8584): 	at java.lang.reflect.Method.invoke(Native Method)
+E/SQLiteDatabase( 8584): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+E/SQLiteDatabase( 8584): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+E/SQLiteDatabase( 8584): Caused by: android.database.sqlite.SQLiteCantOpenDatabaseException: unknown error (code 14 SQLITE_CANTOPEN): Could not open database
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.nativeOpen(Native Method)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:224)
+E/SQLiteDatabase( 8584): 	... 22 more
+E/SQLiteLog( 8584): (14) cannot open file at line 39583 of [bcd014c473]
+E/SQLiteLog( 8584): (14) os_unix.c:39583: (2) open(/data/user/0/com.artemispocket/databases/computers2.db) - 
+E/SQLiteDatabase( 8584): Failed to open database '/data/user/0/com.artemispocket/databases/computers2.db'.
+E/SQLiteDatabase( 8584): android.database.sqlite.SQLiteCantOpenDatabaseException: Cannot open database '/data/user/0/com.artemispocket/databases/computers2.db' with flags 0x1: File /data/user/0/com.artemispocket/databases/computers2.db doesn't exist
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:262)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:205)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnectionPool.openConnectionLocked(SQLiteConnectionPool.java:512)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:210)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:202)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.openInner(SQLiteDatabase.java:1085)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.open(SQLiteDatabase.java:1065)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:956)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:903)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.LegacyDatabaseReader2.migrateAllComputers(SourceFile:71)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.ComputerDatabaseManager.initializeDb(SourceFile:74)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.ComputerDatabaseManager.<init>(SourceFile:55)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.ComputerManagerService.onCreate(SourceFile:726)
+E/SQLiteDatabase( 8584): 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:4485)
+E/SQLiteDatabase( 8584): 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(Unknown Source:0)
+E/SQLiteDatabase( 8584): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2161)
+E/SQLiteDatabase( 8584): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/SQLiteDatabase( 8584): 	at android.os.Looper.loopOnce(Looper.java:201)
+E/SQLiteDatabase( 8584): 	at android.os.Looper.loop(Looper.java:288)
+E/SQLiteDatabase( 8584): 	at android.app.ActivityThread.main(ActivityThread.java:7872)
+E/SQLiteDatabase( 8584): 	at java.lang.reflect.Method.invoke(Native Method)
+E/SQLiteDatabase( 8584): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+E/SQLiteDatabase( 8584): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+E/SQLiteDatabase( 8584): Caused by: android.database.sqlite.SQLiteCantOpenDatabaseException: unknown error (code 14 SQLITE_CANTOPEN): Could not open database
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.nativeOpen(Native Method)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:224)
+E/SQLiteDatabase( 8584): 	... 22 more
+E/SQLiteLog( 8584): (14) cannot open file at line 39583 of [bcd014c473]
+E/SQLiteLog( 8584): (14) os_unix.c:39583: (2) open(/data/user/0/com.artemispocket/databases/computers3.db) - 
+E/SQLiteDatabase( 8584): Failed to open database '/data/user/0/com.artemispocket/databases/computers3.db'.
+E/SQLiteDatabase( 8584): android.database.sqlite.SQLiteCantOpenDatabaseException: Cannot open database '/data/user/0/com.artemispocket/databases/computers3.db' with flags 0x1: File /data/user/0/com.artemispocket/databases/computers3.db doesn't exist
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:262)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:205)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnectionPool.openConnectionLocked(SQLiteConnectionPool.java:512)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:210)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:202)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.openInner(SQLiteDatabase.java:1085)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.open(SQLiteDatabase.java:1065)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:956)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:903)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.LegacyDatabaseReader3.migrateAllComputers(SourceFile:110)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.ComputerDatabaseManager.initializeDb(SourceFile:78)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.ComputerDatabaseManager.<init>(SourceFile:55)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.ComputerManagerService.onCreate(SourceFile:726)
+E/SQLiteDatabase( 8584): 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:4485)
+E/SQLiteDatabase( 8584): 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(Unknown Source:0)
+E/SQLiteDatabase( 8584): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2161)
+E/SQLiteDatabase( 8584): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/SQLiteDatabase( 8584): 	at android.os.Looper.loopOnce(Looper.java:201)
+E/SQLiteDatabase( 8584): 	at android.os.Looper.loop(Looper.java:288)
+E/SQLiteDatabase( 8584): 	at android.app.ActivityThread.main(ActivityThread.java:7872)
+E/SQLiteDatabase( 8584): 	at java.lang.reflect.Method.invoke(Native Method)
+E/SQLiteDatabase( 8584): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+E/SQLiteDatabase( 8584): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+E/SQLiteDatabase( 8584): Caused by: android.database.sqlite.SQLiteCantOpenDatabaseException: unknown error (code 14 SQLITE_CANTOPEN): Could not open database
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.nativeOpen(Native Method)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:224)
+E/SQLiteDatabase( 8584): 	... 22 more
+D/ConnectivityService(  558): requestNetwork for uid/pid:10126/8584 activeRequest: null callbackRequest: 88 [NetworkRequest [ REQUEST id=89, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10126 RequestorUid: 10126 RequestorPkg: com.artemispocket UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+D/WifiNetworkFactory(  558): got request NetworkRequest [ REQUEST id=89, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10126 RequestorUid: 10126 RequestorPkg: com.artemispocket UnderlyingNetworks: Null] ]
+D/UntrustedWifiNetworkFactory(  558): got request NetworkRequest [ REQUEST id=89, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10126 RequestorUid: 10126 RequestorPkg: com.artemispocket UnderlyingNetworks: Null] ]
+D/OemPaidWifiNetworkFactory(  558): got request NetworkRequest [ REQUEST id=89, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10126 RequestorUid: 10126 RequestorPkg: com.artemispocket UnderlyingNetworks: Null] ]
+D/MultiInternetWifiNetworkFactory(  558): got request NetworkRequest [ REQUEST id=89, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10126 RequestorUid: 10126 RequestorPkg: com.artemispocket UnderlyingNetworks: Null] ]
+E/SQLiteLog( 8584): (14) cannot open file at line 39583 of [bcd014c473]
+E/SQLiteLog( 8584): (14) os_unix.c:39583: (2) open(/data/user/0/com.artemispocket/databases/computers.db) - 
+E/SQLiteDatabase( 8584): Failed to open database '/data/user/0/com.artemispocket/databases/computers.db'.
+E/SQLiteDatabase( 8584): android.database.sqlite.SQLiteCantOpenDatabaseException: Cannot open database '/data/user/0/com.artemispocket/databases/computers.db' with flags 0x1: File /data/user/0/com.artemispocket/databases/computers.db doesn't exist
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:262)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:205)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnectionPool.openConnectionLocked(SQLiteConnectionPool.java:512)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:210)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:202)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.openInner(SQLiteDatabase.java:1085)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.open(SQLiteDatabase.java:1065)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:956)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:903)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.LegacyDatabaseReader.migrateAllComputers(SourceFile:90)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.ComputerDatabaseManager.initializeDb(SourceFile:70)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.ComputerDatabaseManager.<init>(SourceFile:55)
+E/SQLiteDatabase( 8584): 	at com.limelight.pocket.home.HomeStore.load(SourceFile:174)
+E/SQLiteDatabase( 8584): 	at com.limelight.pocket.home.HomeActivity.$r8$lambda$gnhaL1fW3KKmutnndC_P_G6Dmc8(SourceFile:453)
+E/SQLiteDatabase( 8584): 	at com.limelight.pocket.home.HomeActivity$$ExternalSyntheticLambda51.run(SourceFile:0)
+E/SQLiteDatabase( 8584): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+E/SQLiteDatabase( 8584): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+E/SQLiteDatabase( 8584): 	at java.lang.Thread.run(Thread.java:1012)
+E/SQLiteDatabase( 8584): Caused by: android.database.sqlite.SQLiteCantOpenDatabaseException: unknown error (code 14 SQLITE_CANTOPEN): Could not open database
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.nativeOpen(Native Method)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:224)
+E/SQLiteDatabase( 8584): 	... 17 more
+E/SQLiteLog( 8584): (14) cannot open file at line 39583 of [bcd014c473]
+E/SQLiteLog( 8584): (14) os_unix.c:39583: (2) open(/data/user/0/com.artemispocket/databases/computers2.db) - 
+E/SQLiteDatabase( 8584): Failed to open database '/data/user/0/com.artemispocket/databases/computers2.db'.
+E/SQLiteDatabase( 8584): android.database.sqlite.SQLiteCantOpenDatabaseException: Cannot open database '/data/user/0/com.artemispocket/databases/computers2.db' with flags 0x1: File /data/user/0/com.artemispocket/databases/computers2.db doesn't exist
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:262)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:205)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnectionPool.openConnectionLocked(SQLiteConnectionPool.java:512)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:210)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:202)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.openInner(SQLiteDatabase.java:1085)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.open(SQLiteDatabase.java:1065)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:956)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:903)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.LegacyDatabaseReader2.migrateAllComputers(SourceFile:71)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.ComputerDatabaseManager.initializeDb(SourceFile:74)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.ComputerDatabaseManager.<init>(SourceFile:55)
+E/SQLiteDatabase( 8584): 	at com.limelight.pocket.home.HomeStore.load(SourceFile:174)
+E/SQLiteDatabase( 8584): 	at com.limelight.pocket.home.HomeActivity.$r8$lambda$gnhaL1fW3KKmutnndC_P_G6Dmc8(SourceFile:453)
+E/SQLiteDatabase( 8584): 	at com.limelight.pocket.home.HomeActivity$$ExternalSyntheticLambda51.run(SourceFile:0)
+E/SQLiteDatabase( 8584): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+E/SQLiteDatabase( 8584): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+E/SQLiteDatabase( 8584): 	at java.lang.Thread.run(Thread.java:1012)
+E/SQLiteDatabase( 8584): Caused by: android.database.sqlite.SQLiteCantOpenDatabaseException: unknown error (code 14 SQLITE_CANTOPEN): Could not open database
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.nativeOpen(Native Method)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:224)
+E/SQLiteDatabase( 8584): 	... 17 more
+E/SQLiteLog( 8584): (14) cannot open file at line 39583 of [bcd014c473]
+E/SQLiteLog( 8584): (14) os_unix.c:39583: (2) open(/data/user/0/com.artemispocket/databases/computers3.db) - 
+E/SQLiteDatabase( 8584): Failed to open database '/data/user/0/com.artemispocket/databases/computers3.db'.
+E/SQLiteDatabase( 8584): android.database.sqlite.SQLiteCantOpenDatabaseException: Cannot open database '/data/user/0/com.artemispocket/databases/computers3.db' with flags 0x1: File /data/user/0/com.artemispocket/databases/computers3.db doesn't exist
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:262)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:205)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnectionPool.openConnectionLocked(SQLiteConnectionPool.java:512)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:210)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:202)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.openInner(SQLiteDatabase.java:1085)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.open(SQLiteDatabase.java:1065)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:956)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:903)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.LegacyDatabaseReader3.migrateAllComputers(SourceFile:110)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.ComputerDatabaseManager.initializeDb(SourceFile:78)
+E/SQLiteDatabase( 8584): 	at com.limelight.computers.ComputerDatabaseManager.<init>(SourceFile:55)
+E/SQLiteDatabase( 8584): 	at com.limelight.pocket.home.HomeStore.load(SourceFile:174)
+E/SQLiteDatabase( 8584): 	at com.limelight.pocket.home.HomeActivity.$r8$lambda$gnhaL1fW3KKmutnndC_P_G6Dmc8(SourceFile:453)
+E/SQLiteDatabase( 8584): 	at com.limelight.pocket.home.HomeActivity$$ExternalSyntheticLambda51.run(SourceFile:0)
+E/SQLiteDatabase( 8584): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+E/SQLiteDatabase( 8584): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+E/SQLiteDatabase( 8584): 	at java.lang.Thread.run(Thread.java:1012)
+E/SQLiteDatabase( 8584): Caused by: android.database.sqlite.SQLiteCantOpenDatabaseException: unknown error (code 14 SQLITE_CANTOPEN): Could not open database
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.nativeOpen(Native Method)
+E/SQLiteDatabase( 8584): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:224)
+E/SQLiteDatabase( 8584): 	... 17 more
+D/CoreBackPreview(  558): Window{fdeb325 u0 com.artemispocket/com.limelight.pocket.home.HomeActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@561d2ab, mPriority=0}
+I/ActivityTaskManager(  558): Displayed com.artemispocket/com.limelight.pocket.home.HomeActivity: +1s29ms
+D/CoreBackPreview(  558): Window{a8466e1 u0 Splash Screen com.artemispocket EXITING}: Setting back callback null
+W/InputManager-JNI(  558): Input channel object 'a8466e1 Splash Screen com.artemispocket (client)' was disposed without first being removed with the input manager!
+E/TaskPersister(  558): File error accessing recents directory (directory doesn't exist?).
+D/ProfileInstaller( 8584): Skipping profile installation for com.artemispocket
+I/ActivityManager(  558): Force stopping com.artemispocket appid=10126 user=0: from pid 8767
+I/ActivityManager(  558): Killing 8584:com.artemispocket/u0a126 (adj 0): stop com.artemispocket due to from pid 8767
+W/ActivityTaskManager(  558): Force removing ActivityRecord{6348566 u0 com.artemispocket/com.limelight.pocket.home.HomeActivity} t31 f}}: app died, no saved state
+W/InputManager-JNI(  558): Input channel object 'fdeb325 com.artemispocket/com.limelight.pocket.home.HomeActivity (client)' was disposed without first being removed with the input manager!
+W/ActivityTaskManager(  558): Force removing ActivityRecord{c02463a u0 com.artemispocket/com.limelight.PcView} t31 f}}: app died, no saved state
+W/InputManager-JNI(  558): Input channel object '3726d9f com.artemispocket/com.limelight.PcView (client)' was disposed without first being removed with the input manager!
+W/UsageStatsService(  558): Unexpected activity event reported! (com.artemispocket/com.limelight.PcView event : 23 instanceId : 197040485)
+V/ActivityManager(  558): Got obituary of 8584:com.artemispocket
+D/ConnectivityService(  558): ConnectivityService NetworkRequestInfo binderDied(uid/pid:10126/8584, [NetworkRequest [ REQUEST id=89, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10126 RequestorUid: 10126 RequestorPkg: com.artemispocket UnderlyingNetworks: Null] ]], android.os.BinderProxy@cd1c6d6)
+E/WifiMulticastLockManager(  558): Multicaster binderDied
+D/ConnectivityService(  558): releasing NetworkRequest [ REQUEST id=89, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10126 RequestorUid: 10126 RequestorPkg: com.artemispocket UnderlyingNetworks: Null] ] (release request)
+D/CarrierSvcBindHelper(  979): onHandleForceStop: [com.artemispocket]
+I/ActivityManager(  558): Force stopping com.artemispocket appid=10126 user=0: from pid 8775
+D/CarrierSvcBindHelper(  979): onHandleForceStop: [com.artemispocket]
+E/ClientCache(  434): failed to get buffer, invalid process token
+E/ClientCache(  434): failed to get buffer, could not retrieve buffer
+E/ClientCache(  434): failed to get buffer, invalid process token
+E/BpTransactionCompletedListener(  434): Failed to transact (-32)
+E/C2SoftAvcEnc(  500): Unable to set air params = 0x1ad
+I/ActivityTaskManager(  558): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.artemispocket/com.limelight.PcView} from uid 2000
+D/CoreBackPreview(  558): Window{b5feb3f u0 Splash Screen com.artemispocket}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d957955, mPriority=0}
+I/ActivityManager(  558): Start proc 8811:com.artemispocket/u0a126 for next-top-activity {com.artemispocket/com.limelight.PcView}
+V/GraphicsEnvironment( 8811): ANGLE Developer option for 'com.artemispocket' set to: 'default'
+V/GraphicsEnvironment( 8811): ANGLE GameManagerService for com.artemispocket: false
+I/ActivityTaskManager(  558): START u0 {cmp=com.artemispocket/com.limelight.pocket.home.HomeActivity} from uid 10126
+D/CoreBackPreview(  558): Window{90e06ed u0 com.artemispocket/com.limelight.PcView}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6c17fb3, mPriority=0}
+E/SQLiteLog( 8811): (14) cannot open file at line 39583 of [bcd014c473]
+E/SQLiteLog( 8811): (14) os_unix.c:39583: (2) open(/data/user/0/com.artemispocket/databases/computers.db) - 
+E/SQLiteDatabase( 8811): Failed to open database '/data/user/0/com.artemispocket/databases/computers.db'.
+E/SQLiteDatabase( 8811): android.database.sqlite.SQLiteCantOpenDatabaseException: Cannot open database '/data/user/0/com.artemispocket/databases/computers.db' with flags 0x1: File /data/user/0/com.artemispocket/databases/computers.db doesn't exist
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:262)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:205)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnectionPool.openConnectionLocked(SQLiteConnectionPool.java:512)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:210)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:202)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.openInner(SQLiteDatabase.java:1085)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.open(SQLiteDatabase.java:1065)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:956)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:903)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.LegacyDatabaseReader.migrateAllComputers(SourceFile:90)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.ComputerDatabaseManager.initializeDb(SourceFile:70)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.ComputerDatabaseManager.<init>(SourceFile:55)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.ComputerManagerService.onCreate(SourceFile:726)
+E/SQLiteDatabase( 8811): 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:4485)
+E/SQLiteDatabase( 8811): 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(Unknown Source:0)
+E/SQLiteDatabase( 8811): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2161)
+E/SQLiteDatabase( 8811): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/SQLiteDatabase( 8811): 	at android.os.Looper.loopOnce(Looper.java:201)
+E/SQLiteDatabase( 8811): 	at android.os.Looper.loop(Looper.java:288)
+E/SQLiteDatabase( 8811): 	at android.app.ActivityThread.main(ActivityThread.java:7872)
+E/SQLiteDatabase( 8811): 	at java.lang.reflect.Method.invoke(Native Method)
+E/SQLiteDatabase( 8811): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+E/SQLiteDatabase( 8811): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+E/SQLiteDatabase( 8811): Caused by: android.database.sqlite.SQLiteCantOpenDatabaseException: unknown error (code 14 SQLITE_CANTOPEN): Could not open database
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.nativeOpen(Native Method)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:224)
+E/SQLiteDatabase( 8811): 	... 22 more
+E/SQLiteLog( 8811): (14) cannot open file at line 39583 of [bcd014c473]
+E/SQLiteLog( 8811): (14) os_unix.c:39583: (2) open(/data/user/0/com.artemispocket/databases/computers2.db) - 
+E/SQLiteDatabase( 8811): Failed to open database '/data/user/0/com.artemispocket/databases/computers2.db'.
+E/SQLiteDatabase( 8811): android.database.sqlite.SQLiteCantOpenDatabaseException: Cannot open database '/data/user/0/com.artemispocket/databases/computers2.db' with flags 0x1: File /data/user/0/com.artemispocket/databases/computers2.db doesn't exist
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:262)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:205)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnectionPool.openConnectionLocked(SQLiteConnectionPool.java:512)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:210)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:202)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.openInner(SQLiteDatabase.java:1085)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.open(SQLiteDatabase.java:1065)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:956)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:903)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.LegacyDatabaseReader2.migrateAllComputers(SourceFile:71)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.ComputerDatabaseManager.initializeDb(SourceFile:74)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.ComputerDatabaseManager.<init>(SourceFile:55)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.ComputerManagerService.onCreate(SourceFile:726)
+E/SQLiteDatabase( 8811): 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:4485)
+E/SQLiteDatabase( 8811): 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(Unknown Source:0)
+E/SQLiteDatabase( 8811): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2161)
+E/SQLiteDatabase( 8811): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/SQLiteDatabase( 8811): 	at android.os.Looper.loopOnce(Looper.java:201)
+E/SQLiteDatabase( 8811): 	at android.os.Looper.loop(Looper.java:288)
+E/SQLiteDatabase( 8811): 	at android.app.ActivityThread.main(ActivityThread.java:7872)
+E/SQLiteDatabase( 8811): 	at java.lang.reflect.Method.invoke(Native Method)
+E/SQLiteDatabase( 8811): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+E/SQLiteDatabase( 8811): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+E/SQLiteDatabase( 8811): Caused by: android.database.sqlite.SQLiteCantOpenDatabaseException: unknown error (code 14 SQLITE_CANTOPEN): Could not open database
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.nativeOpen(Native Method)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:224)
+E/SQLiteDatabase( 8811): 	... 22 more
+E/SQLiteLog( 8811): (14) cannot open file at line 39583 of [bcd014c473]
+E/SQLiteLog( 8811): (14) os_unix.c:39583: (2) open(/data/user/0/com.artemispocket/databases/computers3.db) - 
+E/SQLiteDatabase( 8811): Failed to open database '/data/user/0/com.artemispocket/databases/computers3.db'.
+E/SQLiteDatabase( 8811): android.database.sqlite.SQLiteCantOpenDatabaseException: Cannot open database '/data/user/0/com.artemispocket/databases/computers3.db' with flags 0x1: File /data/user/0/com.artemispocket/databases/computers3.db doesn't exist
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:262)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:205)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnectionPool.openConnectionLocked(SQLiteConnectionPool.java:512)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:210)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:202)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.openInner(SQLiteDatabase.java:1085)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.open(SQLiteDatabase.java:1065)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:956)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:903)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.LegacyDatabaseReader3.migrateAllComputers(SourceFile:110)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.ComputerDatabaseManager.initializeDb(SourceFile:78)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.ComputerDatabaseManager.<init>(SourceFile:55)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.ComputerManagerService.onCreate(SourceFile:726)
+E/SQLiteDatabase( 8811): 	at android.app.ActivityThread.handleCreateService(ActivityThread.java:4485)
+E/SQLiteDatabase( 8811): 	at android.app.ActivityThread.-$$Nest$mhandleCreateService(Unknown Source:0)
+E/SQLiteDatabase( 8811): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2161)
+E/SQLiteDatabase( 8811): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+E/SQLiteDatabase( 8811): 	at android.os.Looper.loopOnce(Looper.java:201)
+E/SQLiteDatabase( 8811): 	at android.os.Looper.loop(Looper.java:288)
+E/SQLiteDatabase( 8811): 	at android.app.ActivityThread.main(ActivityThread.java:7872)
+E/SQLiteDatabase( 8811): 	at java.lang.reflect.Method.invoke(Native Method)
+E/SQLiteDatabase( 8811): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+E/SQLiteDatabase( 8811): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+E/SQLiteDatabase( 8811): Caused by: android.database.sqlite.SQLiteCantOpenDatabaseException: unknown error (code 14 SQLITE_CANTOPEN): Could not open database
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.nativeOpen(Native Method)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:224)
+E/SQLiteDatabase( 8811): 	... 22 more
+D/ConnectivityService(  558): requestNetwork for uid/pid:10126/8811 activeRequest: null callbackRequest: 90 [NetworkRequest [ REQUEST id=91, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10126 RequestorUid: 10126 RequestorPkg: com.artemispocket UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+D/WifiNetworkFactory(  558): got request NetworkRequest [ REQUEST id=91, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10126 RequestorUid: 10126 RequestorPkg: com.artemispocket UnderlyingNetworks: Null] ]
+D/UntrustedWifiNetworkFactory(  558): got request NetworkRequest [ REQUEST id=91, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10126 RequestorUid: 10126 RequestorPkg: com.artemispocket UnderlyingNetworks: Null] ]
+D/OemPaidWifiNetworkFactory(  558): got request NetworkRequest [ REQUEST id=91, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10126 RequestorUid: 10126 RequestorPkg: com.artemispocket UnderlyingNetworks: Null] ]
+D/MultiInternetWifiNetworkFactory(  558): got request NetworkRequest [ REQUEST id=91, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10126 RequestorUid: 10126 RequestorPkg: com.artemispocket UnderlyingNetworks: Null] ]
+E/SQLiteLog( 8811): (14) cannot open file at line 39583 of [bcd014c473]
+E/SQLiteLog( 8811): (14) os_unix.c:39583: (2) open(/data/user/0/com.artemispocket/databases/computers.db) - 
+E/SQLiteDatabase( 8811): Failed to open database '/data/user/0/com.artemispocket/databases/computers.db'.
+E/SQLiteDatabase( 8811): android.database.sqlite.SQLiteCantOpenDatabaseException: Cannot open database '/data/user/0/com.artemispocket/databases/computers.db' with flags 0x1: File /data/user/0/com.artemispocket/databases/computers.db doesn't exist
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:262)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:205)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnectionPool.openConnectionLocked(SQLiteConnectionPool.java:512)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:210)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:202)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.openInner(SQLiteDatabase.java:1085)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.open(SQLiteDatabase.java:1065)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:956)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:903)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.LegacyDatabaseReader.migrateAllComputers(SourceFile:90)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.ComputerDatabaseManager.initializeDb(SourceFile:70)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.ComputerDatabaseManager.<init>(SourceFile:55)
+E/SQLiteDatabase( 8811): 	at com.limelight.pocket.home.HomeStore.load(SourceFile:174)
+E/SQLiteDatabase( 8811): 	at com.limelight.pocket.home.HomeActivity.$r8$lambda$gnhaL1fW3KKmutnndC_P_G6Dmc8(SourceFile:453)
+E/SQLiteDatabase( 8811): 	at com.limelight.pocket.home.HomeActivity$$ExternalSyntheticLambda51.run(SourceFile:0)
+E/SQLiteDatabase( 8811): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+E/SQLiteDatabase( 8811): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+E/SQLiteDatabase( 8811): 	at java.lang.Thread.run(Thread.java:1012)
+E/SQLiteDatabase( 8811): Caused by: android.database.sqlite.SQLiteCantOpenDatabaseException: unknown error (code 14 SQLITE_CANTOPEN): Could not open database
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.nativeOpen(Native Method)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:224)
+E/SQLiteDatabase( 8811): 	... 17 more
+E/SQLiteLog( 8811): (14) cannot open file at line 39583 of [bcd014c473]
+E/SQLiteLog( 8811): (14) os_unix.c:39583: (2) open(/data/user/0/com.artemispocket/databases/computers2.db) - 
+E/SQLiteDatabase( 8811): Failed to open database '/data/user/0/com.artemispocket/databases/computers2.db'.
+E/SQLiteDatabase( 8811): android.database.sqlite.SQLiteCantOpenDatabaseException: Cannot open database '/data/user/0/com.artemispocket/databases/computers2.db' with flags 0x1: File /data/user/0/com.artemispocket/databases/computers2.db doesn't exist
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:262)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:205)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnectionPool.openConnectionLocked(SQLiteConnectionPool.java:512)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:210)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:202)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.openInner(SQLiteDatabase.java:1085)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.open(SQLiteDatabase.java:1065)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:956)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:903)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.LegacyDatabaseReader2.migrateAllComputers(SourceFile:71)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.ComputerDatabaseManager.initializeDb(SourceFile:74)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.ComputerDatabaseManager.<init>(SourceFile:55)
+E/SQLiteDatabase( 8811): 	at com.limelight.pocket.home.HomeStore.load(SourceFile:174)
+E/SQLiteDatabase( 8811): 	at com.limelight.pocket.home.HomeActivity.$r8$lambda$gnhaL1fW3KKmutnndC_P_G6Dmc8(SourceFile:453)
+E/SQLiteDatabase( 8811): 	at com.limelight.pocket.home.HomeActivity$$ExternalSyntheticLambda51.run(SourceFile:0)
+E/SQLiteDatabase( 8811): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+E/SQLiteDatabase( 8811): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+E/SQLiteDatabase( 8811): 	at java.lang.Thread.run(Thread.java:1012)
+E/SQLiteDatabase( 8811): Caused by: android.database.sqlite.SQLiteCantOpenDatabaseException: unknown error (code 14 SQLITE_CANTOPEN): Could not open database
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.nativeOpen(Native Method)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:224)
+E/SQLiteDatabase( 8811): 	... 17 more
+E/SQLiteLog( 8811): (14) cannot open file at line 39583 of [bcd014c473]
+E/SQLiteLog( 8811): (14) os_unix.c:39583: (2) open(/data/user/0/com.artemispocket/databases/computers3.db) - 
+E/SQLiteDatabase( 8811): Failed to open database '/data/user/0/com.artemispocket/databases/computers3.db'.
+E/SQLiteDatabase( 8811): android.database.sqlite.SQLiteCantOpenDatabaseException: Cannot open database '/data/user/0/com.artemispocket/databases/computers3.db' with flags 0x1: File /data/user/0/com.artemispocket/databases/computers3.db doesn't exist
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:262)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:205)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnectionPool.openConnectionLocked(SQLiteConnectionPool.java:512)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:210)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnectionPool.open(SQLiteConnectionPool.java:202)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.openInner(SQLiteDatabase.java:1085)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.open(SQLiteDatabase.java:1065)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:956)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteDatabase.openDatabase(SQLiteDatabase.java:903)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.LegacyDatabaseReader3.migrateAllComputers(SourceFile:110)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.ComputerDatabaseManager.initializeDb(SourceFile:78)
+E/SQLiteDatabase( 8811): 	at com.limelight.computers.ComputerDatabaseManager.<init>(SourceFile:55)
+E/SQLiteDatabase( 8811): 	at com.limelight.pocket.home.HomeStore.load(SourceFile:174)
+E/SQLiteDatabase( 8811): 	at com.limelight.pocket.home.HomeActivity.$r8$lambda$gnhaL1fW3KKmutnndC_P_G6Dmc8(SourceFile:453)
+E/SQLiteDatabase( 8811): 	at com.limelight.pocket.home.HomeActivity$$ExternalSyntheticLambda51.run(SourceFile:0)
+E/SQLiteDatabase( 8811): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+E/SQLiteDatabase( 8811): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+E/SQLiteDatabase( 8811): 	at java.lang.Thread.run(Thread.java:1012)
+E/SQLiteDatabase( 8811): Caused by: android.database.sqlite.SQLiteCantOpenDatabaseException: unknown error (code 14 SQLITE_CANTOPEN): Could not open database
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.nativeOpen(Native Method)
+E/SQLiteDatabase( 8811): 	at android.database.sqlite.SQLiteConnection.open(SQLiteConnection.java:224)
+E/SQLiteDatabase( 8811): 	... 17 more
+D/CoreBackPreview(  558): Window{929bba3 u0 com.artemispocket/com.limelight.pocket.home.HomeActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6126eff, mPriority=0}
+I/ActivityTaskManager(  558): Displayed com.artemispocket/com.limelight.pocket.home.HomeActivity: +1s976ms
+D/CoreBackPreview(  558): Window{b5feb3f u0 Splash Screen com.artemispocket EXITING}: Setting back callback null
+W/InputManager-JNI(  558): Input channel object 'b5feb3f Splash Screen com.artemispocket (client)' was disposed without first being removed with the input manager!
+E/TaskPersister(  558): File error accessing recents directory (directory doesn't exist?).
+D/ProfileInstaller( 8811): Skipping profile installation for com.artemispocket
